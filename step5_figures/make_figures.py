@@ -162,9 +162,9 @@ def fig_latency():
         if k == 0:
             ax.set_xscale("log"); tk = sorted(d[d.knob == "lat_keccak"].value.unique())
             ax.set_xticks(tk); ax.set_xticklabels([str(int(v)) for v in tk], fontsize=6.5)
-            ax.axvline(124, color=INK2, lw=0.6, ls=":"); ax.axvline(2500, color=INK2, lw=0.6, ls=":")
+            ax.axvline(124, color=INK2, lw=0.6, ls=":"); ax.axvline(2668, color=INK2, lw=0.6, ls=":")
             ax.text(124, ax.get_ylim()[0], " 1-round unit", fontsize=6, color=INK2, va="bottom")
-            ax.text(2500, ax.get_ylim()[0], " lane-serial", fontsize=6, color=INK2, va="bottom")
+            ax.text(2668, ax.get_ylim()[0], " lane-serial", fontsize=6, color=INK2, va="bottom")
     axes[0].legend(fontsize=6.3, ncol=2)
     save(fig, "fig6_unit_latency")
 
@@ -259,10 +259,20 @@ def table_loc():
     p = os.path.join(RES, "E6b_leak_localisation.csv")
     if not os.path.exists(p): return
     d = pd.read_csv(p); d = d[(d.scheme == "ml-kem-768") & (d.n_trial_varying > 0)]
+    lab = {"base": "PQClean, clang", "kslash": "forced division, clang", "m": "+modmul ISE", "all": "+all ISE",
+           "allz": "+all ISE + pq.cmul", "prefix": "pre-2024, clang", "prefix-gccO2": "pre-2024, gcc -O2",
+           "prefix-gccOs": "pre-2024, gcc -Os", "base-gccO2": "PQClean, gcc -O2", "all-gccO2": "+all ISE, gcc",
+           "allz-gccO2": "+all ISE + pq.cmul, gcc"}
+    order = ["kslash", "prefix-gccO2", "base", "base-gccO2", "m", "allz"]   # rows discussed in the text; full data in E6b CSV
     with open(os.path.join(TAB, "table_leak_localisation.tex"), "w") as f:
-        f.write("\\begin{tabular}{lllrl}\\toprule\nHardware & Variant & Function & \\#input-dep.\\ instr. & Operand data \\\\\\midrule\n")
-        for _, r in d.iterrows():
-            f.write(f"{r.hw} & {r.variant} & {str(r.function).replace('_', '\\_')} & {r.n_trial_varying} & {r.operand_class if isinstance(r.operand_class, str) else ''} \\\\\n")
+        f.write("\\begin{tabular}{ll>{\\raggedright\\arraybackslash}p{0.30\\linewidth}>{\\raggedright\\arraybackslash}p{0.15\\linewidth}}\\toprule\nHardware & Code & Secret-derived operands & Public operands \\\\\\midrule\n")
+        for hw in ["EarlyDiv", "EarlyMul-rs2", "EarlyMul-any"]:
+            for v in order:
+                r = d[(d.hw == hw) & (d.variant == v)]
+                if not len(r): continue
+                sec = ", ".join(f"{fn} ({n})" for fn, n in zip(r.function, r.n_trial_varying) if not str(r[r.function == fn].operand_class.iloc[0]).startswith("public"))
+                pub = ", ".join(f"{fn} ({n})" for fn, n in zip(r.function, r.n_trial_varying) if str(r[r.function == fn].operand_class.iloc[0]).startswith("public"))
+                f.write(f"{hw} & {lab[v]} & {sec.replace('_', chr(92) + '_' + chr(92) + 'allowbreak{}') or '--'} & {pub.replace('_', chr(92) + '_' + chr(92) + 'allowbreak{}') or '--'} \\\\\n")
         f.write("\\bottomrule\n\\end{tabular}\n")
 
 

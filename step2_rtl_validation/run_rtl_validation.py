@@ -64,18 +64,22 @@ def elf_to_hex(elf, d):
                 f.write(f"{int.from_bytes(mem[k:k + 4], 'little'):08x}\n")
 
 
-def build_kernel(k, cc):
-    scheme = KERNELS[k][1]; src = os.path.join(PQ, scheme)
-    d = os.path.join(B, f"k{k}_{cc}"); os.makedirs(d, exist_ok=True)
-    cfiles = [os.path.join(src, f) for f in sorted(os.listdir(src)) if f.endswith(".c")] + [os.path.join(PQ, "common", "fips202.c")]
+def build_kernel(k, cc, variant=None):
+    """variant=None: unmodified PQClean; otherwise a patched tree from step1 (e.g. 'mb', 'm')."""
+    scheme = KERNELS[k][1]
+    src = os.path.join(PQ, scheme) if variant is None else os.path.join(ROOT, "step1_simulator", "build", "src", f"{scheme}_{variant}")
+    d = os.path.join(B, f"k{k}_{cc}" + ("" if variant is None else f"_{variant}")); os.makedirs(d, exist_ok=True)
+    cfiles = [os.path.join(src, f) for f in sorted(os.listdir(src)) if f.endswith(".c") and f != "fips202.c"] + [os.path.join(PQ, "common", "fips202.c")]
+    base_src = os.path.join(PQ, scheme)
+    base_cfiles = [os.path.join(base_src, f) for f in sorted(os.listdir(base_src)) if f.endswith(".c")] + [os.path.join(PQ, "common", "fips202.c")]
     inc = [f"-I{src}", f"-I{os.path.join(PQ, 'common')}", f"-I{os.path.join(FW1, 'include')}", f"-I{FW1}"]
     elf = os.path.join(d, "prog.elf")
     sh([*CC[cc], f"-DKERNEL={k}", f"-DNS={NS[scheme]}", *inc, "-T", os.path.join(H, "fw", "link_rtl.ld"),
         os.path.join(H, "fw", "start_rtl.S"), os.path.join(FW1, "libc_min.c"), os.path.join(FW1, "rng.c"),
         os.path.join(H, "fw", "kernels.c"), *cfiles, "-o", elf] + (["-lgcc"] if cc == "gcc" else []))
     nat = os.path.join(d, "native")
-    sh(["gcc", "-O2", f"-DKERNEL={k}", f"-DNS={NS[scheme]}", f"-I{src}", f"-I{os.path.join(PQ, 'common')}", f"-I{FW1}",
-        "-Dmain=kmain", os.path.join(H, "fw", "kernels.c"), os.path.join(FW1, "rng.c"), *cfiles,
+    sh(["gcc", "-O2", f"-DKERNEL={k}", f"-DNS={NS[scheme]}", f"-I{base_src}", f"-I{os.path.join(PQ, 'common')}", f"-I{FW1}",
+        "-Dmain=kmain", os.path.join(H, "fw", "kernels.c"), os.path.join(FW1, "rng.c"), *base_cfiles,
         os.path.join(H, "fw", "native_main.c"), "-o", nat])
     elf_to_hex(elf, d)
     return d
@@ -90,18 +94,19 @@ def build_calib(pat, n):
     return d
 
 
-def vvp_bin(mf):
-    out = os.path.join(B, f"tb_mf{mf}.vvp")
+def vvp_bin(mf, pq=False):
+    out = os.path.join(B, f"tb_mf{mf}{'_pq' if pq else ''}.vvp")
     if not os.path.exists(out):
-        core = [os.path.join(H, "core_rtl", f) for f in sorted(os.listdir(os.path.join(H, "core_rtl"))) if f.endswith((".v", ".sv"))]
+        cd = os.path.join(H, "core_rtl_pq" if pq else "core_rtl")
+        core = [os.path.join(cd, f) for f in sorted(os.listdir(cd)) if f.endswith((".v", ".sv"))]
         sh(["iverilog", "-g2012", "-o", out, f"-Ptb_core.MUL_FAST={mf}", f"-Ptb_core.IMEM_AW={IMEM_AW}",
-            f"-Ptb_core.DMEM_AW={DMEM_AW}", os.path.join(H, "tb_core.v"), *core])
+            f"-Ptb_core.DMEM_AW={DMEM_AW}", os.path.join(H, "tb_core_pq.v" if pq else "tb_core.v"), *core])
     return out
 
 
-def run_rtl(d, mf):
+def run_rtl(d, mf, pq=False):
     t0 = time.time()
-    o = sh(["vvp", "-n", vvp_bin(mf)], cwd=d)
+    o = sh(["vvp", "-n", vvp_bin(mf, pq)], cwd=d)
     m = re.search(r"RESULT cycles=(\d+) retired=(\d+) a0=(\d+) halted=(\d) fault=(\d)", o)
     if not m:
         print(o[-1500:]); sys.exit(1)
@@ -109,8 +114,9 @@ def run_rtl(d, mf):
                 halted=int(m.group(4)), fault=int(m.group(5)), wall_s=round(time.time() - t0, 1))
 
 
-def run_sim(d, mf):
-    o = json.loads(sh([SIM, os.path.join(d, "prog.elf"), "profile=0", *[f"{k}={v}" for k, v in crtl(mf).items()]]))
+def run_sim(d, mf, pq=False):
+    cfg = dict(crtl(mf), **(dict(lat_kmul=1, lat_kbfly=1, lat_dmul=1) if pq else {}))   # custom results forward like ALU results
+    o = json.loads(sh([SIM, os.path.join(d, "prog.elf"), "profile=0", *[f"{k}={v}" for k, v in cfg.items()]]))
     return dict(cycles=o["cycles"], retired=o["instret"], a0=o["a0"] & 0xffffffff)
 
 
@@ -136,6 +142,22 @@ def _kernel(a):
                 bit_exact=int(rtl["a0"] == sim["a0"] == nat and not rtl["fault"]), rtl_wall_s=rtl["wall_s"])
 
 
+ISE_VARIANT = {2: "mb", 3: "m", 4: "mb", 5: "mb", 6: "m"}   # kernel -> code variant using the custom instructions
+
+
+def _kernel_pq(a):
+    k, cc, mf = a
+    v = ISE_VARIANT[k]
+    d = os.path.join(B, f"k{k}_{cc}_{v}")
+    rtl, sim = run_rtl(d, mf, pq=True), run_sim(d, mf, pq=True)
+    nat = int(sh([os.path.join(d, "native")]).strip()) & 0xffffffff
+    err = (sim["cycles"] - rtl["cycles"]) / rtl["cycles"] * 100
+    return dict(kernel=KERNELS[k][0], code=v, compiler=cc, mul_fast=mf, rtl_cycles=rtl["cycles"], sim_cycles=sim["cycles"],
+                error_pct=round(err, 4), rtl_retired=rtl["retired"], sim_retired=sim["retired"],
+                hash_rtl=rtl["a0"], hash_sim=sim["a0"], hash_native=nat,
+                bit_exact=int(rtl["a0"] == sim["a0"] == nat and not rtl["fault"]), rtl_wall_s=rtl["wall_s"])
+
+
 def wcsv(name, rows):
     with open(os.path.join(RES, name), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
@@ -145,8 +167,8 @@ def wcsv(name, rows):
 if __name__ == "__main__":
     os.makedirs(B, exist_ok=True); os.makedirs(RES, exist_ok=True)
     nproc = os.cpu_count() or 1
-    vvp_bin(0); vvp_bin(1)
-    which = sys.argv[1:] or ["A", "B"]
+    vvp_bin(0); vvp_bin(1)   # (C builds its own testbench binaries)
+    which = sys.argv[1:] or ["A", "B", "C"]
     if "A" in which:
         print("[A] calibration micro-benchmarks")
         with Pool(nproc) as p:
@@ -163,3 +185,14 @@ if __name__ == "__main__":
             rows = p.map(_kernel, jobs, chunksize=1)
         for r in rows: print("  ", r)
         wcsv("V2_rtl_validation.csv", rows)
+    if "C" in which:
+        print("[C] core with the custom instructions (core_rtl_pq): held-out kernels")
+        ks = [int(x) for x in os.environ.get("KERNELS", "2,3,4,5,6").split(",")]
+        for k in ks:
+            for cc in CC: build_kernel(k, cc, ISE_VARIANT[k])
+        vvp_bin(0, True); vvp_bin(1, True)
+        jobs = [(k, cc, mf) for k in ks for cc in CC for mf in (0, 1)]
+        with Pool(nproc) as p:
+            rows = p.map(_kernel_pq, jobs, chunksize=1)
+        for r in rows: print("  ", r)
+        wcsv("V4_rtl_ise_validation.csv", rows)

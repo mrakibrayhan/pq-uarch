@@ -1,0 +1,5 @@
+kernel,name,mul_fast,rtl_cycles,sim_cycles,retired,a0_hex
+2,ML-KEM NTT+INTT x2 (mb),0,145089,145089,63163,8ca179f7
+2,ML-KEM NTT+INTT x2 (mb),1,81601,81601,63163,8ca179f7
+3,ML-DSA NTT+INTT (m),0,81010,81010,36971,c1c25f7d
+3,ML-DSA NTT+INTT (m),1,49266,49266,36971,c1c25f7d

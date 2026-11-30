@@ -53,6 +53,7 @@ def main():
     for v, nm in [("all", "All"), ("k", "K"), ("m", "M")]:
         x = sp(v); F[f"{nm}SpeedMin"] = f2(min(x)); F[f"{nm}SpeedMax"] = f2(max(x)); F[f"{nm}SpeedGm"] = f2(gm(x))
     F["KLsSpeed"] = f2(gm(sp("k-ls"))); F["AllLsSpeed"] = f2(gm(sp("all-ls")))
+    F["AllLsSpeedMin"] = f2(min(sp("all-ls"))); F["AllLsSpeedMax"] = f2(max(sp("all-ls")))
     F["GccSlow"] = f2(1 / gm(sp("base-gccO2"))); F["GccAllSpeed"] = f2(gm(sp("all-gccO2")))
     pm = pd.read_csv(os.path.join(T, "table_baseline_vs_pqm4.csv"))
     r = pm[pm.scheme.isin(KEMS)].ratio_vs_pqm4
@@ -68,6 +69,12 @@ def main():
     ar = pd.read_csv(os.path.join(R, "E7_area.csv")).set_index("block")["ge"]
     F["LsGE"] = f"{ar[ar.index.str.startswith('pq.keccak-ls')].iloc[0]:,}"
     F["KfGE"] = f"{ar[ar.index.str.startswith('pq.keccak (')].iloc[0]:,}"
+    ff = pd.read_csv(os.path.join(R, "E7_area.csv")).set_index("block")["ff"]
+    F["LsFF"] = f"{ff[ff.index.str.startswith('pq.keccak-ls')].iloc[0]:,}"
+    cp = ar[ar.index.str.startswith("Core with integrated")]
+    if len(cp):
+        cb = ar[ar.index.str.startswith("Baseline")].iloc[0]
+        F["CorePqGE"] = f"{cp.iloc[0] / 1000:.1f}"; F["CorePqAddGE"] = f"{(cp.iloc[0] - cb) / 1000:.1f}"
     # RTL validation
     vp = os.path.join(R, "V2_rtl_validation.csv")
     if os.path.exists(vp):
@@ -158,3 +165,168 @@ def gap_table():
 
 if __name__ == "__main__":
     main()
+
+
+# ------------------------------------------------------------------ extra paper tables (v2)
+def table_cores():
+    """All reference cores x code variants x schemes: cycles per operation (C-RTL from V2 is separate)."""
+    e = pd.read_csv(os.path.join(R, "E4_extensions.csv"))
+    cores = ["C0-Min", "C1-TB5", "C2-Emb", "C3-App"]
+    vs = [("base", "base"), ("m", "m"), ("k", "k"), ("all", "all"), ("all-ls", "all-ls")]
+    with open(os.path.join(T, "table_cores.tex"), "w") as f:
+        f.write("\\begin{tabular}{llrrrrrr}\\toprule\n & & \\multicolumn{3}{c}{ML-KEM-768 (kcycles)} & \\multicolumn{3}{c}{ML-DSA-65 (kcycles)}\\\\\n"
+                "\\cmidrule(lr){3-5}\\cmidrule(lr){6-8}\nCore & Code & KeyGen & Encaps & Decaps & KeyGen & Sign & Verify \\\\\\midrule\n")
+        for c in cores:
+            for i, (v, lab) in enumerate(vs):
+                cells = []
+                for s_, ops in (("ml-kem-768", ["KeyGen", "Encaps", "Decaps"]), ("ml-dsa-65", ["KeyGen", "Sign", "Verify"])):
+                    for o in ops:
+                        r = e[(e.scheme == s_) & (e.core == c) & (e.variant == v) & (e.op == o)]
+                        cells.append(f"{r.cycles.iloc[0] / 1000:,.0f}" if len(r) else "--")
+                f.write(f"{c if i == 0 else ''} & {lab} & " + " & ".join(cells) + " \\\\\n")
+            if c != cores[-1]:
+                f.write("\\midrule\n")
+        f.write("\\bottomrule\n\\end{tabular}\n")
+
+
+def table_leak_effect():
+    d = pd.read_csv(os.path.join(R, "E6c_leakage_long.csv"))
+    d = d[d.hw != "CT-ref"]
+    lab = {"base": "PQClean, clang", "prefix": "pre-2024, clang", "prefix-gccO2": "pre-2024, gcc -O2", "prefix-gccOs": "pre-2024, gcc -Os",
+           "kslash": "forced division, clang", "base-gccO2": "PQClean, gcc -O2", "m": "+modmul ISE", "all": "+all ISE",
+           "all-gccO2": "+all ISE, gcc", "allz": "+all ISE + pq.cmul", "allz-gccO2": "+all ISE + pq.cmul, gcc"}
+    with open(os.path.join(T, "table_leak_effect.tex"), "w") as f:
+        f.write("\\begin{tabular}{lllrrrr}\\toprule\nCode & Hardware & Test & $|t|$ & $\\Delta\\bar{c}$ (cycles) & $d$ & Spread (cycles) \\\\\\midrule\n")
+        rows = d[d.leak == 1]
+        for _, r in rows.iterrows():
+            t = "inf" if str(r.t) == "inf" else f"{abs(float(r.t)):.1f}"
+            test = "FvR" if r.test.startswith("fixed") else "VvI"
+            f.write(f"{lab[r.variant]} & {r.hw} & {test} & {t} & {r.delta_mean_cycles:.1f} & {abs(float(r.cohen_d)):.2f} & {r.spread} \\\\\n")
+        f.write("\\bottomrule\n\\end{tabular}\n")
+
+
+if __name__ == "__main__":
+    table_cores(); table_leak_effect(); print("extra tables written")
+
+
+# ------------------------------------------------------------------ board and Quartus tables (v3)
+def table_board_quartus():
+    b = pd.read_csv(os.path.join(R, "V3_board_EP4CE6.csv"))
+    with open(os.path.join(T, "table_board.tex"), "w") as f:
+        f.write("\\begin{tabular}{llrrrrc}\\toprule\nKernel & Multiplier & Board cycles & RTL cycles & PQ-uArch cycles & Difference & Hash match \\\\\\midrule\n")
+        for _, r in b.iterrows():
+            f.write(f"{r.kernel} & {'embedded' if r.mul_fast else 'serial'} & {r.board_cycles:,} & {r.rtl_cycles:,} & {r.sim_cycles:,} & {r.diff_cycles} & {'yes' if r.hash_match else 'no'} \\\\\n")
+        f.write("\\bottomrule\n\\end{tabular}\n")
+    q = pd.read_csv(os.path.join(R, "E8_quartus_area.csv"))
+    names = {"cpu_top_pipe_riscv": "RV32IM 5-stage core (author's RTL)", "pq_kmont": "ML-KEM modmul (pq.kmul/kmred/kbar)",
+             "pq_kbfly": "ML-KEM packed butterfly (pq.kct/kgs)", "pq_dmont": "ML-DSA modmul (pq.dmul)",
+             "pq_keccak": "Keccak, one round per cycle", "pq_keccak_ls_v1": "Keccak, lane-serial v1 (asynchronous read)",
+             "pq_keccak_ls": "Keccak, lane-serial v2 (block RAM)", "rv32m_mul": "RV32M single-cycle multiplier",
+             "cpu_top_pipe_riscv_with_PQ_ISE": "Core with integrated pq.* instructions"}
+    fm = lambda v: "--" if v != v else f"{v:.1f}"
+    pend = " & \\multicolumn{4}{c}{\\CHK{rerun Quartus}}"
+    with open(os.path.join(T, "table_quartus_area.tex"), "w") as f:
+        f.write("\\begin{tabular}{lrrrrrrrr}\\toprule\n & \\multicolumn{4}{c}{Cyclone IV E (EP4CE22F17C6)} & \\multicolumn{4}{c}{Cyclone V (5CSEMA5F31C6)}\\\\\n"
+                "\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}\nBlock & LEs & Regs & 9-bit mult. & $F_{\\max}$ & ALMs & Regs & DSP & $F_{\\max}$ \\\\\\midrule\n")
+        for blk in names:
+            cells = ""
+            for fam in ["Cyclone IV E", "Cyclone V"]:
+                c = q[(q.block == blk) & (q.family == fam)]
+                if len(c):
+                    c = c.iloc[0]; cells += f" & {c.logic:,} & {c.registers:,} & {c.dsp} & {fm(c.fmax_mhz)}"
+                else:
+                    cells += pend
+            f.write(f"{names[blk]}{cells} \\\\\n")
+        f.write("\\bottomrule\n\\end{tabular}\n")
+    print("board and Quartus tables written")
+
+
+if __name__ == "__main__":
+    table_board_quartus()
+
+
+# ------------------------------------------------------------------ v4: ISE in RTL, seeds, all levels
+def table_ise_rtl_and_seeds():
+    p = os.path.join(R, "V4_rtl_ise_validation.csv")
+    if os.path.exists(p):
+        v4 = pd.read_csv(p); v2 = pd.read_csv(os.path.join(R, "V2_rtl_validation.csv"))
+        with open(os.path.join(T, "table_ise_rtl.tex"), "w") as f:
+            f.write("\\begin{tabular}{lllrrrrc}\\toprule\nKernel & Compiler & Multiplier & Base RTL cycles & ISE RTL cycles & ISE sim.\\ cycles & Speed-up & Exact \\\\\\midrule\n")
+            for _, r in v4.iterrows():
+                b = v2[(v2.kernel == r.kernel) & (v2.compiler == r.compiler) & (v2.mul_fast == r.mul_fast)].rtl_cycles.iloc[0]
+                f.write(f"{r.kernel} ({r.code}) & {r.compiler} & {'embedded' if r.mul_fast else 'serial'} & {b:,} & {r.rtl_cycles:,} & {r.sim_cycles:,} & {b / r.rtl_cycles:.2f}$\\times$ & {'yes' if (r.error_pct == 0 and r.bit_exact) else 'no'} \\\\\n")
+            f.write("\\bottomrule\n\\end{tabular}\n")
+        sp = []
+        for _, r in v4.iterrows():
+            b = v2[(v2.kernel == r.kernel) & (v2.compiler == r.compiler) & (v2.mul_fast == r.mul_fast)].rtl_cycles.iloc[0]
+            sp.append(b / r.rtl_cycles)
+        extra = {"IseRuns": str(len(v4)), "IseMaxErr": f"{v4.error_pct.abs().max():.3f}", "IseSpMin": f2(min(sp)), "IseSpMax": f2(max(sp))}
+        ker = [x for x, k in zip(sp, v4.kernel) if "NTT" in k]; full = [x for x, k in zip(sp, v4.kernel) if "NTT" not in k]
+        extra.update({"IseKerMin": f2(min(ker)), "IseKerMax": f2(max(ker)), "IseFullMin": f2(min(full)), "IseFullMax": f2(max(full)),
+                      "IseExact": str(int(((v4.error_pct == 0) & (v4.bit_exact == 1)).sum()))})
+    else:
+        extra = {}
+    p = os.path.join(R, "E6d_leakage_seeds.csv")
+    if os.path.exists(p):
+        d = pd.read_csv(p)
+        c = pd.read_csv(os.path.join(R, "E6c_leakage_long.csv"))
+        c = c[(c.scheme == "ml-kem-768") & c.variant.isin(d.variant.unique()) & c.hw.isin(d.hw.unique())].copy()
+        c["seed"] = 0
+        d = pd.concat([c[d.columns], d], ignore_index=True)
+        lab = {"base": "PQClean, Clang", "base-gccO2": "PQClean, GCC -O2", "prefix-gccO2": "pre-2024, GCC -O2",
+               "allz": "\\texttt{allz}, Clang"}
+        nk = d.seed.nunique()
+        with open(os.path.join(T, "table_leak_seeds.tex"), "w") as f:
+            f.write("\\begin{tabular}{llrrrrrr}\\toprule\n & & \\multicolumn{3}{c}{FvR} & \\multicolumn{3}{c}{VvI}\\\\\n"
+                    "\\cmidrule(lr){3-5}\\cmidrule(lr){6-8}\n"
+                    "Code & Hardware & dep. & flagged & median $|t|$ & dep. & flagged & median $|t|$ \\\\\\midrule\n")
+            for v in lab:
+                for hw in ["EarlyDiv", "EarlyMul-rs2", "EarlyMul-any"]:
+                    cells = []
+                    for test in ["fixed-vs-random ct", "valid-vs-invalid ct"]:
+                        s_ = d[(d.variant == v) & (d.hw == hw) & (d.test == test)]
+                        tt = sorted(float("inf") if str(x) == "inf" else abs(float(x)) for x in s_.t)
+                        med = (tt[len(tt) // 2 - 1] + tt[len(tt) // 2]) / 2 if len(tt) % 2 == 0 else tt[len(tt) // 2]
+                        cells += [f"{int((s_.distinct > 1).sum())}/{len(s_)}", f"{int(s_.leak.sum())}/{len(s_)}", f"{med:.1f}"]
+                    f.write(f"{lab[v]} & {hw} & " + " & ".join(cells) + " \\\\\n")
+            f.write("\\bottomrule\n\\end{tabular}\n")
+        g = d[(d.hw == "EarlyMul-rs2") & (d.variant == "base-gccO2") & (d.test == "fixed-vs-random ct")]
+        extra.update({"SeedKeys": str(nk), "SeedRuns": str(len(d)),
+                      "SeedGccRsFlag": str(int(g.leak.sum())), "SeedGccRsDep": str(int((g.distinct > 1).sum()))})
+        # every (code, hardware, test) cell: is the input dependence the same for all key pairs?
+        dep = d.groupby(["variant", "hw", "test"]).distinct.apply(lambda x: (x > 1).all() or (x == 1).all())
+        extra["SeedDepConsistent"] = "all" if dep.all() else f"{int(dep.sum())} of {len(dep)}"
+    p = os.path.join(R, "E6e_leakage_levels_long.csv")
+    if os.path.exists(p):
+        d = pd.read_csv(p)
+        with open(os.path.join(T, "table_leak_levels.tex"), "w") as f:
+            f.write("\\begin{tabular}{llrrrr}\\toprule\n & & \\multicolumn{2}{c}{ML-KEM-512} & \\multicolumn{2}{c}{ML-KEM-1024}\\\\\n\\cmidrule(lr){3-4}\\cmidrule(lr){5-6}\n"
+                    "Code & Hardware & FvR $|t|$ & VvI $|t|$ & FvR $|t|$ & VvI $|t|$ \\\\\\midrule\n")
+            for v in ["base", "kslash", "m", "all", "allz"]:
+                for hw in ["CT-ref", "EarlyDiv", "EarlyMul-rs2", "EarlyMul-any"]:
+                    cells = []
+                    for sch in ["ml-kem-512", "ml-kem-1024"]:
+                        for test in ["fixed-vs-random ct", "valid-vs-invalid ct"]:
+                            r = d[(d.scheme == sch) & (d.variant == v) & (d.hw == hw) & (d.test == test)].iloc[0]
+                            t = "inf" if str(r.t) == "inf" else f"{abs(float(r.t)):.1f}"
+                            cells.append(t + ("$^\\bullet$" if r.leak else ""))
+                    f.write(f"\\texttt{{{v}}} & {hw} & " + " & ".join(cells) + " \\\\\n")
+            f.write("\\bottomrule\n\\end{tabular}\n")
+    p = os.path.join(R, "E6e_leakage_levels_long.csv")
+    if os.path.exists(p):
+        e = pd.read_csv(p); c = pd.read_csv(os.path.join(R, "E6c_leakage_long.csv"))
+        c = c[c.scheme == "ml-kem-768"].set_index(["variant", "hw", "test"]).leak
+        e["ref"] = [c[(v, h, t)] for v, h, t in zip(e.variant, e.hw, e.test)]
+        diff = e[e.leak != e.ref]
+        extra.update({"LevRuns": str(len(e)), "LevAgree": str(int((e.leak == e.ref).sum())),
+                      "LevCtLeaks": str(int(e[e.hw == "CT-ref"].leak.sum()))})
+        print("E6e cells that differ from ML-KEM-768:\n", diff[["scheme", "variant", "hw", "test", "t", "leak"]])
+    if extra:
+        with open(os.path.join(H, "facts.tex"), "a") as f:
+            for k, v in extra.items():
+                f.write(f"\\newcommand{{\\Fact{k}}}{{{v}}}\n")
+    print("v4 tables written")
+
+
+if __name__ == "__main__":
+    table_ise_rtl_and_seeds()

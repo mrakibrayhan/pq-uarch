@@ -41,6 +41,9 @@ int main(void) {
     for (int i = 0; i < 32; i++) if (ss1[i] != ss2[i]) return 1;
     return 0;
 #else /* MODE_LEAK */
+#ifdef SEED
+    rng_seed(0x5EED000000000000ULL + (uint64_t)SEED);   /* different key pair and inputs per seed */
+#endif
     /* LEAKTEST=1: fixed vs random valid ciphertext (fixed key)  -- TVLA fixed-vs-random
      * LEAKTEST=2: random valid vs random invalid ciphertext (fixed key) -- FO
      *             implicit-rejection path must not be distinguishable by time.

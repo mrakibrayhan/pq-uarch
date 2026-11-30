@@ -1,30 +1,384 @@
-% Bibliography for the PQ-uArch paper. Entries come from the literature review
-% (Nov 2026). Items marked CHECK must be verified against the publisher page
-% before submission [CHECK WITH AUTHOR].
+% PQ-uArch paper bibliography (elsarticle-num). Rules applied: no number={} / month={} fields;
+% acronyms in titles protected with braces. Entries with a "% [CHECK WITH AUTHOR]" comment must be
+% verified against the publisher page before submission.
 
-@misc{fips203, author={{National Institute of Standards and Technology}}, title={Module-Lattice-Based Key-Encapsulation Mechanism Standard}, howpublished={FIPS 203}, year={2024}, doi={10.6028/NIST.FIPS.203}}
-@misc{fips204, author={{National Institute of Standards and Technology}}, title={Module-Lattice-Based Digital Signature Standard}, howpublished={FIPS 204}, year={2024}, doi={10.6028/NIST.FIPS.204}}
-@misc{pqclean, author={Kannwischer, Matthias J. and Schwabe, Peter and Stebila, Douglas and Wiggers, Thom}, title={{PQClean}: clean, portable, tested implementations of post-quantum cryptography}, howpublished={\url{https://github.com/PQClean/PQClean}, commit 0586a824}, year={2026}}
-@misc{pqm4, author={Kannwischer, Matthias J. and others}, title={pqm4: Post-quantum crypto library for the {ARM} {Cortex-M4}}, howpublished={\url{https://github.com/mupq/pqm4}, benchmarks.md}, year={2026}, note={CHECK: copy numbers at submission}}
-@article{alkim2020isa, author={Alkim, Erdem and Evkan, Hülya and Lahr, Norman and Niederhagen, Ruben and Petri, Richard}, title={{ISA} Extensions for Finite Field Arithmetic: Accelerating {Kyber} and {NewHope} on {RISC-V}}, journal={IACR Trans. Cryptogr. Hardw. Embed. Syst.}, volume={2020}, number={3}, pages={219--242}, year={2020}, doi={10.13154/tches.v2020.i3.219-242}}
-@article{fritzmann2020risqv, author={Fritzmann, Tim and Sigl, Georg and Sepúlveda, Johanna}, title={{RISQ-V}: Tightly Coupled {RISC-V} Accelerators for Post-Quantum Cryptography}, journal={IACR Trans. Cryptogr. Hardw. Embed. Syst.}, volume={2020}, number={4}, pages={239--280}, year={2020}, doi={10.13154/tches.v2020.i4.239-280}}
-@article{karl2023sig, author={Karl, Patrick and Schupp, Jonas and Fritzmann, Tim and Sigl, Georg}, title={Post-Quantum Signatures on {RISC-V} with Hardware Acceleration}, journal={ACM Trans. Embed. Comput. Syst.}, year={2023}, doi={10.1145/3579092}}
-@article{nannipieri2021, author={Nannipieri, Pietro and Di Matteo, Stefano and Zulberti, Luca and Albicocchi, Francesco and Saponara, Sergio and Fanucci, Luca}, title={A {RISC-V} Post Quantum Cryptography Instruction Set Extension for Number Theoretic Transform to Speed-Up {CRYSTALS} Algorithms}, journal={IEEE Access}, volume={9}, pages={150798--150808}, year={2021}, doi={10.1109/ACCESS.2021.3126208}, note={CHECK DOI}}
-@inproceedings{miteloudi2023pqvalue, author={Miteloudi, Konstantina and Bos, Joppe and Bronchain, Olivier and Fay, Björn and Renes, Joost}, title={{PQ.V.ALU.E}: Post-Quantum {RISC-V} Custom {ALU} Extensions on {Dilithium} and {Kyber}}, booktitle={Smart Card Research and Advanced Applications (CARDIS 2023)}, series={LNCS}, pages={190--209}, year={2024}, doi={10.1007/978-3-031-54409-5_10}}
-@article{gewehr2024, author={Gewehr, Carlos and Luza, Lucas and Moraes, Fernando G.}, title={Hardware Acceleration of {Crystals-Kyber} in Low-Complexity Embedded Systems With {RISC-V} Instruction Set Extensions}, journal={IEEE Access}, volume={12}, pages={94477--94495}, year={2024}, doi={10.1109/ACCESS.2024.3416812}}
-@article{wang2024codesign, author={Wang, Jiahao and others}, title={Optimized Hardware-Software Co-Design for {Kyber} and {Dilithium} on {RISC-V} {SoC} {FPGA}}, journal={IACR Trans. Cryptogr. Hardw. Embed. Syst.}, volume={2024}, number={3}, pages={99--135}, year={2024}, doi={10.46586/tches.v2024.i3.99-135}, note={CHECK author list}}
-@misc{pqcuark2025, author={Carril, Xavier and others}, title={{PQCUARK}: A Scalar {RISC-V} {ISA} Extension for {ML-KEM} and {ML-DSA}}, howpublished={Cryptology ePrint Archive, Paper 2025/2178}, year={2025}, note={preprint; CHECK author list}}
-@misc{horcrux2025, author={Dolmeta, Alessandra and Piscopo, Valeria and Masera, Guido and Martina, Maurizio and Hutter, Michael}, title={{HORCRUX} -- A Lightweight {PQC-RISC-V} eXtension Architecture}, howpublished={Cryptology ePrint Archive, Paper 2025/1934}, year={2025}, note={preprint}}
-@misc{otbn2025, title={Improving {ML-KEM} and {ML-DSA} on {OpenTitan}}, howpublished={Cryptology ePrint Archive, Paper 2025/2028}, year={2025}, note={preprint; CHECK authors}}
-@article{kyberslash2025, author={Bernstein, Daniel J. and Bhargavan, Karthikeyan and Bhasin, Shivam and Chattopadhyay, Anupam and Chia, Tee Kiah and Kannwischer, Matthias J. and Kiefer, Franziskus and Paiva, Thales B. and Ravi, Prasanna and Tamvada, Goutam}, title={{KyberSlash}: Exploiting secret-dependent division timings in {Kyber} implementations}, journal={IACR Trans. Cryptogr. Hardw. Embed. Syst.}, volume={2025}, number={2}, pages={209--234}, year={2025}, doi={10.46586/tches.v2025.i2.209-234}}
-@inproceedings{grossschadl2009, author={Großschädl, Johann and Oswald, Elisabeth and Page, Dan and Tunstall, Michael}, title={Side-Channel Analysis of Cryptographic Software via Early-Terminating Multiplications}, booktitle={ICISC 2009}, series={LNCS}, volume={5984}, pages={176--192}, year={2010}, doi={10.1007/978-3-642-14423-3_13}}
-@inproceedings{dudect2017, author={Reparaz, Oscar and Balasch, Josep and Verbauwhede, Ingrid}, title={Dude, is my code constant time?}, booktitle={Design, Automation \& Test in Europe (DATE)}, pages={1697--1702}, year={2017}, doi={10.23919/DATE.2017.7927267}}
-@article{mishra2026chips, author={Mishra and Sahay and Mishra and Pathak}, title={Novel Microarchitectural Side-Channel Attacks on Open-Source {RISC-V} Cores}, journal={Chips}, volume={5}, number={3}, pages={29}, year={2026}, doi={10.3390/chips5030029}, note={CHECK full author names}}
-@inproceedings{leave2023, author={Wang, Zilong and Mohr, Gideon and von Gleissenthall, Klaus and Reineke, Jan and Guarnieri, Marco}, title={Specification and Verification of Side-channel Security for Open-source Processors via Leakage Contracts}, booktitle={ACM CCS}, pages={2128--2142}, year={2023}, doi={10.1145/3576915.3623192}}
-@misc{phantom2026, title={Phantom Timing Leaks on {Cortex-M4}: A Pre-registered Evaluation of {ML-KEM}}, howpublished={Cryptology ePrint Archive, Paper 2026/2744}, year={2026}, note={preprint; CHECK authors and content}}
-@misc{riscvzkt, author={{RISC-V International}}, title={{RISC-V} Scalar Cryptography Extensions, v1.0 ({Zkt}: data-independent execution latency)}, year={2021}, howpublished={\url{https://docs.riscv.org/}}, note={CHECK Zkt instruction list}}
-@inproceedings{ta2018gem5, author={Ta, Tuan and Cheng, Lin and Batten, Christopher}, title={Simulating Multi-Core {RISC-V} Systems in gem5}, booktitle={Workshop on Computer Architecture Research with RISC-V (CARRV)}, year={2018}}
-@inproceedings{roelke2017risc5, author={Roelke, Alec and Stan, Mircea R.}, title={{RISC5}: Implementing the {RISC-V} {ISA} in gem5}, booktitle={CARRV}, year={2017}}
-@book{harris2021riscv, author={Harris, Sarah L. and Harris, David}, title={Digital Design and Computer Architecture, {RISC-V} Edition}, publisher={Morgan Kaufmann}, year={2021}}
-@misc{ibex, author={{lowRISC}}, title={Ibex {RISC-V} core}, howpublished={\url{https://github.com/lowRISC/ibex}}, note={area figures from README; CHECK commit}}
-@misc{yosys, author={Wolf, Clifford}, title={Yosys Open SYnthesis Suite}, howpublished={\url{https://yosyshq.net/yosys/}}, note={version 0.71 via yowasp-yosys}}
+% ---------------------------------------------------------------- standards and specs
+@techreport{fips203,
+  author      = {{National Institute of Standards and Technology}},
+  title       = {Module-Lattice-Based Key-Encapsulation Mechanism Standard},
+  institution = {National Institute of Standards and Technology},
+  type        = {Federal Information Processing Standards Publication},
+  note        = {{FIPS} 203},
+  year        = {2024},
+  doi         = {10.6028/NIST.FIPS.203}
+}
+@techreport{fips204,
+  author      = {{National Institute of Standards and Technology}},
+  title       = {Module-Lattice-Based Digital Signature Standard},
+  institution = {National Institute of Standards and Technology},
+  type        = {Federal Information Processing Standards Publication},
+  note        = {{FIPS} 204},
+  year        = {2024},
+  doi         = {10.6028/NIST.FIPS.204}
+}
+@techreport{fips202,
+  author      = {{National Institute of Standards and Technology}},
+  title       = {{SHA-3} Standard: Permutation-Based Hash and Extendable-Output Functions},
+  institution = {National Institute of Standards and Technology},
+  type        = {Federal Information Processing Standards Publication},
+  note        = {{FIPS} 202},
+  year        = {2015},
+  doi         = {10.6028/NIST.FIPS.202}
+}
+@manual{riscvspec,
+  title        = {The {RISC-V} Instruction Set Manual, Volume {I}: Unprivileged {ISA}},
+  author       = {Waterman, Andrew and Asanovi{\'c}, Krste},
+  organization = {{RISC-V} Foundation},
+  note         = {Document version 20191213},
+  year         = {2019}
+}
+@manual{riscvzkt,
+  title        = {{RISC-V} Cryptography Extensions, Volume {I}: Scalar \& Entropy Source Instructions ({Zkt}: Data Independent Execution Latency)},
+  author       = {{RISC-V International}},
+  organization = {{RISC-V} International},
+  note         = {Version 1.0.1},
+  year         = {2022}
+}
+
+% ---------------------------------------------------------------- algorithms
+@inproceedings{kyber2018,
+  author    = {Bos, Joppe and Ducas, L{\'e}o and Kiltz, Eike and Lepoint, Tancr{\`e}de and Lyubashevsky, Vadim and Schanck, John M. and Schwabe, Peter and Seiler, Gregor and Stehl{\'e}, Damien},
+  title     = {{CRYSTALS-Kyber}: A {CCA}-Secure Module-Lattice-Based {KEM}},
+  booktitle = {2018 {IEEE} European Symposium on Security and Privacy ({EuroS\&P})},
+  pages     = {353--367},
+  year      = {2018},
+  doi       = {10.1109/EuroSP.2018.00032}
+}
+@article{dilithium2018,
+  author  = {Ducas, L{\'e}o and Kiltz, Eike and Lepoint, Tancr{\`e}de and Lyubashevsky, Vadim and Schwabe, Peter and Seiler, Gregor and Stehl{\'e}, Damien},
+  title   = {{CRYSTALS-Dilithium}: A Lattice-Based Digital Signature Scheme},
+  journal = {IACR Transactions on Cryptographic Hardware and Embedded Systems},
+  volume  = {2018},
+  pages   = {238--268},
+  year    = {2018},
+  doi     = {10.13154/tches.v2018.i1.238-268}
+}
+@article{fo2013,
+  author  = {Fujisaki, Eiichiro and Okamoto, Tatsuaki},
+  title   = {Secure Integration of Asymmetric and Symmetric Encryption Schemes},
+  journal = {Journal of Cryptology},
+  volume  = {26},
+  pages   = {80--101},
+  year    = {2013},
+  doi     = {10.1007/s00145-011-9114-1}
+}
+@article{montgomery1985,
+  author  = {Montgomery, Peter L.},
+  title   = {Modular Multiplication Without Trial Division},
+  journal = {Mathematics of Computation},
+  volume  = {44},
+  pages   = {519--521},
+  year    = {1985},
+  doi     = {10.1090/S0025-5718-1985-0777282-X}
+}
+@inproceedings{barrett1986,
+  author    = {Barrett, Paul},
+  title     = {Implementing the {Rivest Shamir and Adleman} Public Key Encryption Algorithm on a Standard Digital Signal Processor},
+  booktitle = {Advances in Cryptology -- {CRYPTO} '86},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {263},
+  pages     = {311--323},
+  publisher = {Springer},
+  year      = {1987},
+  doi       = {10.1007/3-540-47721-7_24}
+}
+@misc{keccakref,
+  author       = {Bertoni, Guido and Daemen, Joan and Peeters, Micha{\"e}l and Van Assche, Gilles},
+  title        = {The {Keccak} Reference},
+  howpublished = {Version 3.0, \url{https://keccak.team/files/Keccak-reference-3.0.pdf}},
+  year         = {2011}
+}
+@article{shor1997,
+  author  = {Shor, Peter W.},
+  title   = {Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer},
+  journal = {SIAM Journal on Computing},
+  volume  = {26},
+  pages   = {1484--1509},
+  year    = {1997},
+  doi     = {10.1137/S0097539795293172}
+}
+
+% ---------------------------------------------------------------- software baselines
+@misc{pqclean,
+  author       = {Kannwischer, Matthias J. and Schwabe, Peter and Stebila, Douglas and Wiggers, Thom},
+  title        = {{PQClean}: Clean, Portable, Tested Implementations of Post-Quantum Cryptography},
+  howpublished = {\url{https://github.com/PQClean/PQClean}, commit 0586a824, accessed 18 November 2026},
+  year         = {2026}
+}
+@misc{pqm4,
+  author       = {Kannwischer, Matthias J. and Rijneveld, Joost and Schwabe, Peter and Stoffelen, Ko},
+  title        = {{pqm4}: Testing and Benchmarking {NIST} {PQC} on {ARM} {Cortex-M4}},
+  howpublished = {Second {PQC} Standardization Conference; {IACR} Cryptology {ePrint} Archive, Paper 2019/844},
+  year         = {2019}
+}
+% [CHECK WITH AUTHOR] CHECK: re-copy the numbers at submission
+@misc{pqm4bench,
+  author       = {{The pqm4 contributors}},
+  title        = {{pqm4} Benchmarks ({benchmarks.md})},
+  howpublished = {\url{https://github.com/mupq/pqm4/blob/master/benchmarks.md}, accessed 18 November 2026},
+  year         = {2026}
+}
+
+% ---------------------------------------------------------------- PQC ISEs and accelerators on RISC-V
+@article{alkim2020isa,
+  author  = {Alkim, Erdem and Evkan, H{\"u}lya and Lahr, Norman and Niederhagen, Ruben and Petri, Richard},
+  title   = {{ISA} Extensions for Finite Field Arithmetic: Accelerating {Kyber} and {NewHope} on {RISC-V}},
+  journal = {IACR Transactions on Cryptographic Hardware and Embedded Systems},
+  volume  = {2020},
+  pages   = {219--242},
+  year    = {2020},
+  doi     = {10.13154/tches.v2020.i3.219-242}
+}
+@article{fritzmann2020risqv,
+  author  = {Fritzmann, Tim and Sigl, Georg and Sep{\'u}lveda, Johanna},
+  title   = {{RISQ-V}: Tightly Coupled {RISC-V} Accelerators for Post-Quantum Cryptography},
+  journal = {IACR Transactions on Cryptographic Hardware and Embedded Systems},
+  volume  = {2020},
+  pages   = {239--280},
+  year    = {2020},
+  doi     = {10.13154/tches.v2020.i4.239-280}
+}
+% [CHECK WITH AUTHOR] CHECK volume, pages and year (online 2023)
+@article{karl2023sig,
+  author  = {Karl, Patrick and Schupp, Jonas and Fritzmann, Tim and Sigl, Georg},
+  title   = {Post-Quantum Signatures on {RISC-V} with Hardware Acceleration},
+  journal = {ACM Transactions on Embedded Computing Systems},
+  volume  = {23},
+  pages   = {1--23},
+  year    = {2024},
+  doi     = {10.1145/3579092}
+}
+% [CHECK WITH AUTHOR] CHECK DOI
+@article{nannipieri2021,
+  author  = {Nannipieri, Pietro and Di Matteo, Stefano and Zulberti, Luca and Albicocchi, Francesco and Saponara, Sergio and Fanucci, Luca},
+  title   = {A {RISC-V} Post Quantum Cryptography Instruction Set Extension for Number Theoretic Transform to Speed-Up {CRYSTALS} Algorithms},
+  journal = {IEEE Access},
+  volume  = {9},
+  pages   = {150798--150808},
+  year    = {2021},
+  doi     = {10.1109/ACCESS.2021.3126208}
+}
+% [CHECK WITH AUTHOR] CHECK volume number
+@inproceedings{miteloudi2023pqvalue,
+  author    = {Miteloudi, Konstantina and Bos, Joppe and Bronchain, Olivier and Fay, Bj{\"o}rn and Renes, Joost},
+  title     = {{PQ.V.ALU.E}: Post-Quantum {RISC-V} Custom {ALU} Extensions on {Dilithium} and {Kyber}},
+  booktitle = {Smart Card Research and Advanced Applications ({CARDIS} 2023)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {14530},
+  pages     = {190--209},
+  publisher = {Springer},
+  year      = {2024},
+  doi       = {10.1007/978-3-031-54409-5_10}
+}
+@article{gewehr2024,
+  author  = {Gewehr, Carlos and Luza, Lucas and Moraes, Fernando G.},
+  title   = {Hardware Acceleration of {Crystals-Kyber} in Low-Complexity Embedded Systems With {RISC-V} Instruction Set Extensions},
+  journal = {IEEE Access},
+  volume  = {12},
+  pages   = {94477--94495},
+  year    = {2024},
+  doi     = {10.1109/ACCESS.2024.3416812}
+}
+% [CHECK WITH AUTHOR] CHECK full author list
+@article{wang2024codesign,
+  author  = {Wang, Jiahao and others},
+  title   = {Optimized Hardware-Software Co-Design for {Kyber} and {Dilithium} on {RISC-V} {SoC} {FPGA}},
+  journal = {IACR Transactions on Cryptographic Hardware and Embedded Systems},
+  volume  = {2024},
+  pages   = {99--135},
+  year    = {2024},
+  doi     = {10.46586/tches.v2024.i3.99-135}
+}
+% [CHECK WITH AUTHOR] CHECK full author list; cite the formal publication if one exists
+@misc{pqcuark2025,
+  author       = {Carril, Xavier and others},
+  title        = {{PQCUARK}: A Scalar {RISC-V} {ISA} Extension for {ML-KEM} and {ML-DSA}},
+  howpublished = {Preprint, {IACR} Cryptology {ePrint} Archive, Paper 2025/2178},
+  year         = {2025}
+}
+@misc{horcrux2025,
+  author       = {Dolmeta, Alessandra and Piscopo, Valeria and Masera, Guido and Martina, Maurizio and Hutter, Michael},
+  title        = {{HORCRUX} -- A Lightweight {PQC}-{RISC-V} eXtension Architecture},
+  howpublished = {Preprint, {IACR} Cryptology {ePrint} Archive, Paper 2025/1934},
+  year         = {2025}
+}
+@misc{otbn2025,
+  author       = {{[CHECK WITH AUTHOR: authors]}},
+  title        = {Improving {ML-KEM} and {ML-DSA} on {OpenTitan}},
+  howpublished = {Preprint, {IACR} Cryptology {ePrint} Archive, Paper 2025/2028},
+  year         = {2025}
+}
+@misc{saarinen2024keccak,
+  author       = {Saarinen, Markku-Juhani O.},
+  title        = {Making the Case for a {Keccak} Instruction},
+  howpublished = {{RISC-V} Summit North America, slides, \url{https://mjos.fi/doc/20241023-rvs-saarinen-keccak.pdf}, accessed 18 November 2026},
+  year         = {2024}
+}
+
+% ---------------------------------------------------------------- timing side channels
+@inproceedings{kocher1996,
+  author    = {Kocher, Paul C.},
+  title     = {Timing Attacks on Implementations of {Diffie-Hellman}, {RSA}, {DSS}, and Other Systems},
+  booktitle = {Advances in Cryptology -- {CRYPTO} '96},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {1109},
+  pages     = {104--113},
+  publisher = {Springer},
+  year      = {1996},
+  doi       = {10.1007/3-540-68697-5_9}
+}
+@article{kyberslash2025,
+  author  = {Bernstein, Daniel J. and Bhargavan, Karthikeyan and Bhasin, Shivam and Chattopadhyay, Anupam and Chia, Tee Kiah and Kannwischer, Matthias J. and Kiefer, Franziskus and Paiva, Thales B. and Ravi, Prasanna and Tamvada, Goutam},
+  title   = {{KyberSlash}: Exploiting Secret-Dependent Division Timings in {Kyber} Implementations},
+  journal = {IACR Transactions on Cryptographic Hardware and Embedded Systems},
+  volume  = {2025},
+  pages   = {209--234},
+  year    = {2025},
+  doi     = {10.46586/tches.v2025.i2.209-234}
+}
+@inproceedings{grossschadl2009,
+  author    = {Gro{\ss}sch{\"a}dl, Johann and Oswald, Elisabeth and Page, Dan and Tunstall, Michael},
+  title     = {Side-Channel Analysis of Cryptographic Software via Early-Terminating Multiplications},
+  booktitle = {Information Security and Cryptology -- {ICISC} 2009},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {5984},
+  pages     = {176--192},
+  publisher = {Springer},
+  year      = {2010},
+  doi       = {10.1007/978-3-642-14423-3_13}
+}
+@inproceedings{dudect2017,
+  author    = {Reparaz, Oscar and Balasch, Josep and Verbauwhede, Ingrid},
+  title     = {Dude, is my code constant time?},
+  booktitle = {Design, Automation \& Test in Europe Conference \& Exhibition ({DATE})},
+  pages     = {1697--1702},
+  year      = {2017},
+  doi       = {10.23919/DATE.2017.7927267}
+}
+@inproceedings{goodwill2011tvla,
+  author    = {Goodwill, Gilbert and Jun, Benjamin and Jaffe, Josh and Rohatgi, Pankaj},
+  title     = {A Testing Methodology for Side-Channel Resistance Validation},
+  booktitle = {{NIST} Non-Invasive Attack Testing Workshop ({NIAT})},
+  year      = {2011}
+}
+% [CHECK WITH AUTHOR] CHECK full author names
+@article{mishra2026chips,
+  author  = {{[CHECK WITH AUTHOR: Mishra, Sahay, Mishra, Pathak -- full names]}},
+  title   = {Novel Microarchitectural Side-Channel Attacks on Open-Source {RISC-V} Cores},
+  journal = {Chips},
+  volume  = {5},
+  pages   = {29},
+  year    = {2026},
+  doi     = {10.3390/chips5030029}
+}
+@inproceedings{leave2023,
+  author    = {Wang, Zilong and Mohr, Gideon and von Gleissenthall, Klaus and Reineke, Jan and Guarnieri, Marco},
+  title     = {Specification and Verification of Side-Channel Security for Open-Source Processors via Leakage Contracts},
+  booktitle = {Proceedings of the 2023 {ACM} {SIGSAC} Conference on Computer and Communications Security ({CCS})},
+  pages     = {2128--2142},
+  year      = {2023},
+  doi       = {10.1145/3576915.3623192}
+}
+% [CHECK WITH AUTHOR] CHECK authors and content
+@misc{phantom2026,
+  author       = {{[CHECK WITH AUTHOR: authors]}},
+  title        = {Phantom Timing Leaks on {Cortex-M4}: A Pre-registered Evaluation of {ML-KEM}},
+  howpublished = {Preprint, {IACR} Cryptology {ePrint} Archive, Paper 2026/2744},
+  year         = {2026}
+}
+
+% ---------------------------------------------------------------- statistics
+@article{welch1947,
+  author  = {Welch, B. L.},
+  title   = {The Generalization of `{Student's}' Problem when Several Different Population Variances are Involved},
+  journal = {Biometrika},
+  volume  = {34},
+  pages   = {28--35},
+  year    = {1947},
+  doi     = {10.1093/biomet/34.1-2.28}
+}
+@book{cohen1988,
+  author    = {Cohen, Jacob},
+  title     = {Statistical Power Analysis for the Behavioral Sciences},
+  edition   = {2nd},
+  publisher = {Lawrence Erlbaum Associates},
+  address   = {Hillsdale, NJ},
+  year      = {1988}
+}
+
+% ---------------------------------------------------------------- simulation, tools, cores
+@inproceedings{roelke2017risc5,
+  author    = {Roelke, Alec and Stan, Mircea R.},
+  title     = {{RISC5}: Implementing the {RISC-V} {ISA} in gem5},
+  booktitle = {First Workshop on Computer Architecture Research with {RISC-V} ({CARRV})},
+  year      = {2017}
+}
+@inproceedings{ta2018gem5,
+  author    = {Ta, Tuan and Cheng, Lin and Batten, Christopher},
+  title     = {Simulating Multi-Core {RISC-V} Systems in gem5},
+  booktitle = {Second Workshop on Computer Architecture Research with {RISC-V} ({CARRV})},
+  year      = {2018}
+}
+@book{harris2021riscv,
+  author    = {Harris, Sarah L. and Harris, David},
+  title     = {Digital Design and Computer Architecture, {RISC-V} Edition},
+  publisher = {Morgan Kaufmann},
+  address   = {Cambridge, MA},
+  year      = {2021}
+}
+@inproceedings{llvm2004,
+  author    = {Lattner, Chris and Adve, Vikram},
+  title     = {{LLVM}: A Compilation Framework for Lifelong Program Analysis \& Transformation},
+  booktitle = {International Symposium on Code Generation and Optimization ({CGO})},
+  pages     = {75--86},
+  year      = {2004},
+  doi       = {10.1109/CGO.2004.1281665}
+}
+@misc{gcc,
+  author       = {{Free Software Foundation}},
+  title        = {{GCC}, the {GNU} Compiler Collection},
+  howpublished = {Version 13.2.0 (riscv64-unknown-elf), \url{https://gcc.gnu.org}, accessed 18 November 2026},
+  year         = {2023}
+}
+@misc{yosys,
+  author       = {Wolf, Claire},
+  title        = {{Yosys} Open {SYnthesis} Suite},
+  howpublished = {Version 0.71 (yowasp-yosys), \url{https://yosyshq.net/yosys/}, accessed 18 November 2026},
+  year         = {2026}
+}
+@misc{iverilog,
+  author       = {Williams, Stephen},
+  title        = {{Icarus Verilog}},
+  howpublished = {Version 12.0, \url{https://steveicarus.github.io/iverilog/}, accessed 18 November 2026},
+  year         = {2023}
+}
+% [CHECK WITH AUTHOR] CHECK: area figures from the README; record the commit
+@misc{ibex,
+  author       = {{lowRISC}},
+  title        = {{Ibex} {RISC-V} Core},
+  howpublished = {\url{https://github.com/lowRISC/ibex}, accessed 18 November 2026},
+  year         = {2026}
+}
+@misc{rayhan2026core,
+  author       = {Rayhan, Md. Rakib},
+  title        = {{RV32IM} Pipelined Processor on {FPGA} (software and {RTL})},
+  howpublished = {\url{https://github.com/mrakibrayhan/riscv-pipelined-processor-on-fpga}, accessed 18 November 2026},
+  year         = {2026}
+}
+% [CHECK WITH AUTHOR] CHECK: add the Zenodo DOI of the release
+@misc{pquarch2026,
+  author       = {Rayhan, Md. Rakib},
+  title        = {{PQ-uArch}: Simulator, {RTL} Validation, Experiments and Data (software)},
+  howpublished = {\url{https://github.com/mrakibrayhan/pq-uarch}, version 1.0},
+  year         = {2026}
+}

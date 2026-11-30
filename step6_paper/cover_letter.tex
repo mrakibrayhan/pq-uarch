@@ -1,0 +1,27 @@
+%% Cover letter for the Journal of Systems Architecture submission (edit before sending).
+\documentclass[11pt]{letter}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{xurl}
+\signature{Md. Rakib Rayhan\\MESIL, Department of Electrical and Computer Engineering\\North South University, Dhaka 1229, Bangladesh\\rakib.rayhan@northsouth.edu}
+\address{}
+\begin{document}
+\begin{letter}{Editor-in-Chief\\Journal of Systems Architecture}
+\opening{Dear Editor,}
+
+We submit the manuscript ``Performance, instruction-set extensions and microarchitecture-dependent timing leakage of FIPS 203/204 lattice cryptography on embedded in-order RISC-V pipelines'' for consideration as an original research article.
+
+The paper addresses the hardware/software co-design of embedded processors for the new post-quantum standards ML-KEM and ML-DSA. Holding the source code fixed, it changes one microarchitecture or compiler parameter at a time and measures performance, the benefit of lightweight instruction-set extensions, and timing leakage on one cycle-level model. The model matches the RTL of an FPGA-proven RV32IM pipelined core cycle for cycle in all 24 held-out runs, the same core extended with the proposed arithmetic instructions in all 20 runs, and the core on a Cyclone~IV FPGA board.
+
+The main findings concern both hardware and software:
+\begin{itemize}
+\item the multiplier, not branch prediction, determines the speed of these standards on small in-order cores;
+\item a lane-serial Keccak unit keeps most of the benefit of a Keccak instruction at about a third of the logic, and the instruction relaxes the instruction-cache size needed;
+\item whether constant-time C code leaks on cores with data-dependent division or multiplication depends on the compiler (GCC versus Clang) and on which kernels the extensions cover; this holds for all three security levels and six key pairs.
+\end{itemize}
+We believe these results fit the journal's scope on embedded system design across the hardware/software boundary. The simulator, testbenches, data and figure scripts are openly available at \url{https://github.com/mrakibrayhan/pq-uarch}.
+
+The manuscript is original, has not been published, and is not under consideration elsewhere. The authors declare no competing interests. The use of generative AI tools is declared in the manuscript as required by Elsevier policy.
+
+\closing{Sincerely,}
+\end{letter}
+\end{document}

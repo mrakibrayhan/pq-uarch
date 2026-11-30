@@ -35,11 +35,27 @@
   "unknown": ""
  },
  "pq_keccak_ls": {
-  "ge": 12730,
-  "ff": 656,
-  "lut4": 3959,
-  "cells": 6696,
+  "ge": 12567,
+  "ff": 657,
+  "lut4": 3934,
+  "cells": 6569,
   "unknown": "",
   "ram_bits": 3200
+ },
+ "core": {
+  "ge": 20070,
+  "ff": 1630,
+  "lut4": 4045,
+  "cells": 7724,
+  "unknown": "$_SDFFCE_PN0P_",
+  "ram_bits": 0
+ },
+ "core_pq": {
+  "ge": 44438,
+  "ff": 1632,
+  "lut4": 11278,
+  "cells": 23820,
+  "unknown": "$_SDFFCE_PN0P_",
+  "ram_bits": 0
  }
 }

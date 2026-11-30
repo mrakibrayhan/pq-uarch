@@ -123,7 +123,7 @@ def main():
              ("pq.kct/kgs (ML-KEM packed butterfly)", ["pq_kbfly.v"], "pq_kbfly"),
              ("pq.dmul (ML-DSA modmul)", ["pq_dmont.v"], "pq_dmont"),
              ("pq.keccak (Keccak-f[1600], 1 round/cycle)", ["pq_keccak.v"], "pq_keccak"),
-             ("pq.keccak-ls (lane-serial, state in 2x25x64-bit RAM)", ["pq_keccak_ls.v"], "pq_keccak_ls"),
+             ("pq.keccak-ls (lane-serial, state in 4x25x32-bit RAM)", ["pq_keccak_ls.v"], "pq_keccak_ls"),
              ("RV32M 32x32 single-cycle multiplier (reference)", ["rv32m_mul.v"], "rv32m_mul")]
     import json
     cache_p = "area_cache.json"
@@ -135,13 +135,24 @@ def main():
         a = dict(cache[top]); a.setdefault("ram_bits", 0)
         rows.append(dict(block=name, **a)); print(rows[-1])
     core = os.environ.get("CORE_RTL")
-    if core and os.path.isdir(core):
-        fs = [os.path.join(core, f) for f in sorted(os.listdir(core)) if f.endswith((".v", ".sv"))
-              and not f.startswith(("top_", "debounce", "snapshot", "imem", "dmem"))]
-        bb = "".join(f"read_verilog -sv -lib {os.path.join(core, f)}; " for f in os.listdir(core)
-                     if f.startswith(("imem", "dmem", "snapshot")))
-        a = area(fs, "cpu_top_pipe_riscv", pre=bb)
-        rows.append(dict(block="Baseline RV32IM 5-stage core (author's FPGA core, no imem/dmem)", **a)); print(rows[-1])
+    core_pq = os.environ.get("CORE_RTL_PQ")
+    for key, d, label, extra in [("core", core, "Baseline RV32IM 5-stage core (author's FPGA core, no imem/dmem)", ""),
+                                 ("core_pq", core_pq, "Core with integrated pq.* instructions (ENABLE_PQ=1, no imem/dmem)",
+                                  "chparam -set ENABLE_PQ 1 cpu_top_pipe_riscv; ")]:
+        if not (d and os.path.isdir(d)):
+            if key in cache:
+                rows.append(dict(block=label, **cache[key]))
+            continue
+        if key not in cache:
+            fs = [os.path.join(d, f) for f in sorted(os.listdir(d)) if f.endswith((".v", ".sv"))
+                  and not f.startswith(("top_", "debounce", "snapshot", "imem", "dmem"))]
+            libs = [os.path.join(d, f) for f in os.listdir(d) if f.startswith(("imem", "dmem", "snapshot"))]
+            if not any("snapshot" in f for f in libs) and core:
+                libs += [os.path.join(core, f) for f in os.listdir(core) if f.startswith("snapshot")]
+            bb = "".join(f"read_verilog -sv -lib {f}; " for f in libs)
+            cache[key] = area(fs, "cpu_top_pipe_riscv", pre=bb + extra)
+            json.dump(cache, open(cache_p, "w"), indent=1)
+        rows.append(dict(block=label, **cache[key])); print(rows[-1])
     os.makedirs(RES, exist_ok=True)
     with open(os.path.join(RES, "E7_area.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)

@@ -132,7 +132,8 @@ def build_one(scheme, ns, variant, mode, native=False, extra=(), cc="clang", opt
     cfiles = sorted(os.path.join(src, f) for f in os.listdir(src) if f.endswith(".c"))
     defs = [f"-DNS={ns}", "-DIS_KEM" if scheme.startswith("ml-kem") else "-DIS_DSA",
             *(["-DMODE_PERF"] if mode == "perf" else ["-DMODE_LEAK", f"-DLEAKTEST={mode[4]}"]),
-            *(["-DNTRIALS=1000"] if mode.endswith("k") else []), *extra]
+            *(["-DNTRIALS=1000"] if mode.split("_")[0].endswith("k") else []),
+            *([f"-DSEED={mode.split('_s')[1]}"] if "_s" in mode else []), *extra]
     incs = [f"-I{src}", f"-I{os.path.join(HERE, 'pqclean', 'common')}", f"-I{fw}"]
     if native:
         out = os.path.join(B, "native", tag)
@@ -198,6 +199,16 @@ def main():
     for v, cc, opt in LONG:
         for mode in ("leak1k", "leak2k"):
             build_one("ml-kem-768", SCHEMES["ml-kem-768"], v, mode, cc=cc, opt=opt)
+    # E6d: five further key pairs / input seeds (ML-KEM-768, 1000 trials)
+    for v, cc, opt in [("base", "clang", "-O2"), ("base", "gcc", "-O2"), ("prefix", "gcc", "-O2"), ("allz", "clang", "-O2")]:
+        for t in (1, 2):
+            for sd in range(1, 6):
+                build_one("ml-kem-768", SCHEMES["ml-kem-768"], v, f"leak{t}k_s{sd}", cc=cc, opt=opt)
+    # E6e: 1000 trials for ML-KEM-512 and ML-KEM-1024
+    for sch in ("ml-kem-512", "ml-kem-1024"):
+        for v in ("base", "kslash", "m", "all", "allz"):
+            for mode in ("leak1k", "leak2k"):
+                build_one(sch, SCHEMES[sch], v, mode)
     os.makedirs(os.path.join(HERE, "..", "results"), exist_ok=True)
     json.dump(report, open(os.path.join(HERE, "..", "results", "E0_functional_check.json"), "w"), indent=1)
     print("all variants bit-exact with native reference")

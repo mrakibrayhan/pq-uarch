@@ -1,0 +1,14 @@
+\begin{tabular}{ll>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}}\toprule
+Hardware & Code & Secret-derived operands & Public operands \\\midrule
+EarlyDiv & forced division, clang & poly\_\allowbreak{}tomsg (8) & -- \\
+EarlyDiv & pre-2024, gcc -O2 & poly\_\allowbreak{}compress (1), poly\_\allowbreak{}tomsg (1), polyvec\_\allowbreak{}compress (1) & -- \\
+EarlyMul-rs2 & pre-2024, gcc -O2 & basemul (4) & -- \\
+EarlyMul-rs2 & PQClean, gcc -O2 & basemul (4) & -- \\
+EarlyMul-any & forced division, clang & barrett\_\allowbreak{}reduce (1), basemul (5), invntt (2), montgomery\_\allowbreak{}reduce (2), ntt (1), poly\_\allowbreak{}compress (8), polyvec\_\allowbreak{}compress (8) & polyvec\_\allowbreak{}decompress (4) \\
+EarlyMul-any & pre-2024, gcc -O2 & barrett\_\allowbreak{}reduce (1), basemul (5), invntt (2), montgomery\_\allowbreak{}reduce (2), ntt (1) & polyvec\_\allowbreak{}decompress (1) \\
+EarlyMul-any & PQClean, clang & barrett\_\allowbreak{}reduce (1), basemul (5), invntt (2), montgomery\_\allowbreak{}reduce (2), ntt (1), poly\_\allowbreak{}compress (8), poly\_\allowbreak{}tomsg (8), polyvec\_\allowbreak{}compress (8) & polyvec\_\allowbreak{}decompress (4) \\
+EarlyMul-any & PQClean, gcc -O2 & barrett\_\allowbreak{}reduce (1), basemul (5), invntt (2), montgomery\_\allowbreak{}reduce (2), ntt (1), polyvec\_\allowbreak{}compress (1) & polyvec\_\allowbreak{}decompress (1) \\
+EarlyMul-any & +modmul ISE & poly\_\allowbreak{}compress (8), poly\_\allowbreak{}tomsg (8), polyvec\_\allowbreak{}compress (8) & polyvec\_\allowbreak{}decompress (4) \\
+EarlyMul-any & +all ISE + pq.cmul & -- & polyvec\_\allowbreak{}decompress (4) \\
+\bottomrule
+\end{tabular}

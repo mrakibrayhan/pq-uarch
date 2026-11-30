@@ -46,15 +46,18 @@ It also records the number of division instructions per build, which is the comp
 cd ../step2_rtl_validation
 python3 run_rtl_validation.py A     # calibration: 13 micro-benchmarks, RTL vs simulator
 python3 run_rtl_validation.py B     # held-out kernels incl. full ML-KEM/ML-DSA, clang + gcc, both multipliers
+python3 run_rtl_validation.py C     # core WITH the custom instructions (core_rtl_pq): NTT kernels + full schemes (about 1.5 h)
 python3 make_board_kit.py           # optional: hex files + expected cycles for the FPGA boards
 ```
-Output: `results/V1_calibration*.csv`, `results/V2_rtl_validation.csv`, `board_kit/`.
+Output: `results/V1_calibration*.csv`, `results/V2_rtl_validation.csv`, `results/V4_rtl_ise_validation.csv`, `board_kit/`.
 `core_rtl/` is your unmodified RV32IM pipelined core (commit in `SOURCE_COMMIT.txt`).
+`core_rtl_pq/` is the same core with the custom-0 instructions `pq.kmred/kmul/kbar/kct/kgs/dmul/cmul` in EX
+(parameter `ENABLE_PQ`; see `core_rtl_pq/README.md`). `board_auto/` runs both cores on the Cyclone IV board.
 
-### Step 3: Run the experiments (about 45 min on 2 cores)
+### Step 3: Run the experiments (about 2.5 h on 2 cores; E6d and E6e take about 1.5 h)
 ```bash
 cd ../step3_experiments
-python3 run_experiments.py              # all of E1–E6c
+python3 run_experiments.py              # all of E1–E6e
 python3 run_experiments.py E4 E5        # or just some of them
 ```
 | Exp. | What | Output |
@@ -67,11 +70,13 @@ python3 run_experiments.py E4 E5        # or just some of them
 | E6 | TVLA leakage, all ML-KEM levels, 400 trials, 6 hardware × 5 code variants × 2 tests | `E6_leakage.csv` |
 | E6b | which functions execute input-dependent mul/div latency | `E6b_leak_localisation.csv` |
 | E6c | ML-KEM-768, 1000 trials, effect sizes, pre-2024 code and gcc builds | `E6c_leakage_long.csv` |
+| E6d | E6c for five further key pairs (seeds 1–5) | `E6d_leakage_seeds.csv` |
+| E6e | ML-KEM-512 and ML-KEM-1024, 1000 trials | `E6e_leakage_levels_long.csv` |
 
 ### Step 4: Area of the custom units (about 30 min, mostly the Keccak units)
 ```bash
 cd ../step4_area
-CORE_RTL=rtl_core python3 synth_area.py
+CORE_RTL=rtl_core CORE_RTL_PQ=../step2_rtl_validation/core_rtl_pq python3 synth_area.py
 ```
 It checks the modmul and butterfly RTL against the simulator semantics (48 vectors). It checks
 both Keccak units in Icarus Verilog against a Python reference. It then runs Yosys area for
@@ -119,7 +124,7 @@ numbers taken straight from the results. Anything marked `[CHECK WITH AUTHOR]` i
 | `kslash` | ML-KEM `poly_tomsg` with a division the compiler cannot remove |
 | `m` | modular-arithmetic instructions (pq.kmul/kmred/kbar, pq.dmul) |
 | `mb` | `m` + packed NTT butterflies (ML-KEM) |
-| `k` / `k-ls` | Keccak-f[1600] instruction, one-round-per-cycle unit (124 cycles) / lane-serial unit (2500 cycles) |
+| `k` / `k-ls` | Keccak-f[1600] instruction, one-round-per-cycle unit (124 cycles) / lane-serial unit with block-RAM state (2668 cycles) |
 | `all` / `all-ls` | `mb` + `k` / `mb` + `k-ls` |
 | `allz` | `all` + compress/`tomsg` constant multiplies on the fixed-latency `pq.cmul` (ML-KEM) |
 | `*-gccO2`, `*-gccOs` | same source built with riscv64-unknown-elf-gcc 13 |

@@ -1,0 +1,31 @@
+\begin{tabular}{lllrrrr}\toprule
+Code & Hardware & Test & $|t|$ & $\Delta\bar{c}$ (cycles) & $d$ & Spread (cycles) \\\midrule
+PQClean, clang & EarlyMul-any & FvR & 5.3 & -32.5 & 0.34 & 833 \\
+PQClean, clang & EarlyMul-any & VvI & 15.0 & 136.6 & 0.95 & 929 \\
+forced division, clang & EarlyDiv & FvR & 9.1 & 3.8 & 0.57 & 60 \\
+forced division, clang & EarlyMul-any & FvR & 5.3 & -31.9 & 0.33 & 821 \\
+forced division, clang & EarlyDiv & VvI & 105.3 & -61.2 & 6.65 & 113 \\
+forced division, clang & EarlyMul-any & VvI & 5.2 & 47.4 & 0.33 & 888 \\
++modmul ISE & EarlyMul-any & FvR & 46.6 & -45.7 & 2.92 & 135 \\
++modmul ISE & EarlyMul-any & VvI & 61.6 & 88.9 & 3.89 & 222 \\
++all ISE & EarlyMul-any & FvR & 46.6 & -45.7 & 2.92 & 135 \\
++all ISE & EarlyMul-any & VvI & 61.6 & 88.9 & 3.89 & 222 \\
++all ISE + pq.cmul & EarlyMul-any & FvR & 56.7 & -29.4 & 3.55 & 73 \\
+pre-2024, clang & EarlyMul-any & VvI & 5.2 & 46.7 & 0.33 & 866 \\
+pre-2024, gcc -O2 & EarlyDiv & FvR & 10.8 & -20.8 & 0.68 & 281 \\
+pre-2024, gcc -O2 & EarlyMul-rs2 & FvR & 18.8 & -71.9 & 1.18 & 494 \\
+pre-2024, gcc -O2 & EarlyMul-any & FvR & 5.8 & -27.7 & 0.36 & 651 \\
+pre-2024, gcc -O2 & EarlyDiv & VvI & 21.9 & -63.4 & 1.39 & 325 \\
+pre-2024, gcc -O2 & EarlyMul-any & VvI & 6.5 & 45.1 & 0.41 & 652 \\
+pre-2024, gcc -Os & EarlyDiv & FvR & 10.8 & -20.8 & 0.68 & 281 \\
+pre-2024, gcc -Os & EarlyMul-rs2 & FvR & 24.9 & -98.2 & 1.56 & 544 \\
+pre-2024, gcc -Os & EarlyMul-any & FvR & 5.8 & -27.7 & 0.36 & 651 \\
+pre-2024, gcc -Os & EarlyDiv & VvI & 21.9 & -63.4 & 1.39 & 325 \\
+pre-2024, gcc -Os & EarlyMul-any & VvI & 6.5 & 45.1 & 0.41 & 652 \\
+PQClean, gcc -O2 & EarlyMul-rs2 & FvR & 18.8 & -71.9 & 1.18 & 494 \\
+PQClean, gcc -O2 & EarlyMul-any & FvR & 5.3 & -25.4 & 0.33 & 654 \\
++all ISE, gcc & EarlyMul-any & FvR & 47.3 & -27.1 & 2.96 & 79 \\
++all ISE, gcc & EarlyMul-any & VvI & 23.9 & -20.6 & 1.51 & 100 \\
++all ISE + pq.cmul, gcc & EarlyMul-any & FvR & 56.7 & -29.4 & 3.55 & 73 \\
+\bottomrule
+\end{tabular}

@@ -9,6 +9,8 @@ E5  extension-unit latency sensitivity (Keccak unit, modmul units)
 E6  timing-leakage (TVLA Welch t-test) for ML-KEM decapsulation
 E6b localisation: which functions execute variable-latency mul/div in decaps
 E6c ML-KEM-768 leakage with 1000 trials, effect sizes, pre-KyberSlash code and gcc builds
+E6d E6c repeated for five further key pairs / input seeds (robustness)
+E6e ML-KEM-512 and ML-KEM-1024 with 1000 trials
 Usage: python3 run_experiments.py [E1 E2 ...]   (default: all)
 Author: Md. Rakib Rayhan
 """
@@ -110,8 +112,8 @@ def E4():
                 if v in ("mb", "allz") and kind(s) == "dsa":
                     continue
                 jobs.append((s, v, cname, cfg, {}))
-            for v in ["k", "all"]:   # lane-serial Keccak unit: 2400 + 100 cycles (RTL-verified)
-                jobs.append((s, v, cname, dict(cfg, lat_keccak=2500), dict(variant_label=f"{v}-ls")))
+            for v in ["k", "all"]:   # lane-serial Keccak unit v2 (sync-read RAM): 2568 + 100 cycles (RTL-verified)
+                jobs.append((s, v, cname, dict(cfg, lat_keccak=2668), dict(variant_label=f"{v}-ls")))
             for v in ["base-gccO2", "base-gccOs", "all-gccO2"]:
                 jobs.append((s, v, cname, cfg, {}))
     rows = pmap(jobs)
@@ -124,7 +126,7 @@ def E4():
 # ------------------------------------------------------------------ E5
 def E5():
     jobs = []
-    for lat in [28, 60, 124, 220, 412, 1000, 2500, 5000]:          # Keccak unit: rounds/cycle and 32-bit state transfer
+    for lat in [28, 60, 124, 220, 412, 1000, 2668, 5000]:          # Keccak unit: rounds/cycle and 32-bit state transfer
         for s in SCHEMES:
             jobs.append((s, "k", "C1-TB5", dict(CORES["C1-TB5"], lat_keccak=lat), dict(knob="lat_keccak", value=lat)))
     for lat in [1, 2, 3, 4, 6]:                   # modular-multiply units
@@ -193,6 +195,26 @@ def E6c():
     wcsv("E6c_leakage_long.csv", rows)
 
 
+def E6d():
+    """ML-KEM-768, 1000 trials, five further key pairs / input seeds (robustness of E6c)."""
+    jobs = [("ml-kem-768", v, t, hw, f"k_s{sd}") for v in ["base", "base-gccO2", "prefix-gccO2", "allz"]
+            for t in (1, 2) for hw in ["EarlyDiv", "EarlyMul-rs2", "EarlyMul-any"] for sd in range(1, 6)]
+    with Pool(NPROC) as p:
+        rows = p.map(_leak, jobs, chunksize=1)
+    for r, j in zip(rows, jobs):
+        r["seed"] = int(j[4].split("_s")[1])
+    wcsv("E6d_leakage_seeds.csv", rows)
+
+
+def E6e():
+    """ML-KEM-512 and ML-KEM-1024 with 1000 trials (same matrix as E6c for the main variants)."""
+    jobs = [(s_, v, t, hw, "k") for s_ in ["ml-kem-512", "ml-kem-1024"] for v in ["base", "kslash", "m", "all", "allz"]
+            for t in (1, 2) for hw in ["CT-ref", "EarlyDiv", "EarlyMul-rs2", "EarlyMul-any"]]
+    with Pool(NPROC) as p:
+        rows = p.map(_leak, jobs, chunksize=1)
+    wcsv("E6e_leakage_levels_long.csv", rows)
+
+
 # ------------------------------------------------------------------ E6b
 SECRET_PUBLIC = {"polyvec_decompress": "public (ciphertext u)", "poly_decompress": "public (ciphertext v)",
                  "shake128": "public (lengths)", "shake256": "public (lengths)"}
@@ -224,7 +246,7 @@ def E6b():
 
 if __name__ == "__main__":
     os.makedirs(RES, exist_ok=True)
-    todo = sys.argv[1:] or ["E1", "E2", "E3", "E4", "E5", "E6", "E6b", "E6c"]
+    todo = sys.argv[1:] or ["E1", "E2", "E3", "E4", "E5", "E6", "E6b", "E6c", "E6d", "E6e"]
     meta = {}
     for e in todo:
         t0 = time.time(); print(f"[{e}] running ..."); globals()[e](); meta[e] = round(time.time() - t0, 1)

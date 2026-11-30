@@ -1,0 +1,10 @@
+\begin{tabular}{llrrrrc}\toprule
+Kernel & Multiplier & Board cycles & RTL cycles & PQ-uArch cycles & Difference & Hash match \\\midrule
+SHAKE256 1 KB & serial & 143,221 & 143,221 & 143,221 & 0 & yes \\
+SHAKE256 1 KB & embedded & 141,175 & 141,175 & 141,175 & 0 & yes \\
+ML-KEM NTT+INTT x2 & serial & 796,481 & 796,481 & 796,481 & 0 & yes \\
+ML-KEM NTT+INTT x2 & embedded & 240,961 & 240,961 & 240,961 & 0 & yes \\
+ML-DSA NTT+INTT & serial & 436,650 & 436,650 & 436,650 & 0 & yes \\
+ML-DSA NTT+INTT & embedded & 119,210 & 119,210 & 119,210 & 0 & yes \\
+\bottomrule
+\end{tabular}

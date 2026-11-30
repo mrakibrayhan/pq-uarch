@@ -1,0 +1,15 @@
+block,family,logic,logic_unit,registers,memory_bits,dsp,dsp_unit,fmax_mhz
+cpu_top_pipe_riscv,Cyclone IV E,1924,LE,547,7168,0,9-bit mult.,52.3
+cpu_top_pipe_riscv,Cyclone V,1144,ALM,547,7168,0,DSP block,58.3
+pq_kmont,Cyclone IV E,321,LE,0,0,2,9-bit mult.,
+pq_kmont,Cyclone V,76,ALM,0,0,5,DSP block,
+pq_kbfly,Cyclone IV E,393,LE,0,0,2,9-bit mult.,
+pq_kbfly,Cyclone V,106,ALM,0,0,5,DSP block,
+pq_dmont,Cyclone IV E,269,LE,0,0,22,9-bit mult.,
+pq_dmont,Cyclone V,129,ALM,0,0,8,DSP block,
+pq_keccak,Cyclone IV E,6460,LE,1606,0,0,9-bit mult.,75.2
+pq_keccak,Cyclone V,2911,ALM,1606,0,0,DSP block,83.8
+pq_keccak_ls_v1,Cyclone IV E,6585,LE,3858,0,0,9-bit mult.,53.1
+pq_keccak_ls_v1,Cyclone V,2927,ALM,3858,0,0,DSP block,53.7
+rv32m_mul,Cyclone IV E,126,LE,0,0,8,9-bit mult.,
+rv32m_mul,Cyclone V,90,ALM,0,0,3,DSP block,

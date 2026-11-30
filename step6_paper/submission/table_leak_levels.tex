@@ -1,0 +1,26 @@
+\begin{tabular}{llrrrr}\toprule
+ & & \multicolumn{2}{c}{ML-KEM-512} & \multicolumn{2}{c}{ML-KEM-1024}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Code & Hardware & FvR $|t|$ & VvI $|t|$ & FvR $|t|$ & VvI $|t|$ \\\midrule
+\texttt{base} & CT-ref & 0.0 & 0.0 & 0.0 & 0.0 \\
+\texttt{base} & EarlyDiv & 0.0 & 0.0 & 0.0 & 0.0 \\
+\texttt{base} & EarlyMul-rs2 & 0.0 & 0.0 & 0.0 & 0.0 \\
+\texttt{base} & EarlyMul-any & 20.9$^\bullet$ & 20.7$^\bullet$ & 9.1$^\bullet$ & 11.1$^\bullet$ \\
+\texttt{kslash} & CT-ref & 0.0 & 0.0 & 0.0 & 0.0 \\
+\texttt{kslash} & EarlyDiv & 16.0$^\bullet$ & 100.8$^\bullet$ & 15.1$^\bullet$ & 124.2$^\bullet$ \\
+\texttt{kslash} & EarlyMul-rs2 & 0.0 & 0.0 & 0.0 & 0.0 \\
+\texttt{kslash} & EarlyMul-any & 20.9$^\bullet$ & 7.4$^\bullet$ & 9.1$^\bullet$ & 3.8 \\
+\texttt{m} & CT-ref & 0.0 & 0.0 & 0.0 & 0.0 \\
+\texttt{m} & EarlyDiv & 0.0 & 0.0 & 0.0 & 0.0 \\
+\texttt{m} & EarlyMul-rs2 & 0.0 & 0.0 & 0.0 & 0.0 \\
+\texttt{m} & EarlyMul-any & 9.5$^\bullet$ & 72.5$^\bullet$ & 19.2$^\bullet$ & 58.5$^\bullet$ \\
+\texttt{all} & CT-ref & 0.0 & 0.0 & 0.0 & 0.0 \\
+\texttt{all} & EarlyDiv & 0.0 & 0.0 & 0.0 & 0.0 \\
+\texttt{all} & EarlyMul-rs2 & 0.0 & 0.0 & 0.0 & 0.0 \\
+\texttt{all} & EarlyMul-any & 9.5$^\bullet$ & 72.5$^\bullet$ & 19.2$^\bullet$ & 58.5$^\bullet$ \\
+\texttt{allz} & CT-ref & 0.0 & 0.0 & 0.0 & 0.0 \\
+\texttt{allz} & EarlyDiv & 0.0 & 0.0 & 0.0 & 0.0 \\
+\texttt{allz} & EarlyMul-rs2 & 0.0 & 0.0 & 0.0 & 0.0 \\
+\texttt{allz} & EarlyMul-any & 4.6$^\bullet$ & 1.1 & 16.6$^\bullet$ & 0.7 \\
+\bottomrule
+\end{tabular}

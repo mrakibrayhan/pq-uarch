@@ -1,0 +1,44 @@
+% Fig. 1: PQ-uArch framework (drawn by hand in TikZ from the real tool flow).
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\definecolor{cA}{HTML}{2a78d6}\definecolor{cB}{HTML}{eb6834}\definecolor{cC}{HTML}{1baf7a}\definecolor{cD}{HTML}{6250d6}
+\definecolor{ink}{HTML}{0b0b0b}\definecolor{ink2}{HTML}{52514e}
+\tikzset{box/.style={draw=ink2, rounded corners=2pt, align=center, font=\sffamily\scriptsize, minimum height=8mm, inner sep=3pt, fill=white},
+         arr/.style={-{Latex[length=2mm]}, ink2, line width=0.6pt},
+         grp/.style={draw=#1, rounded corners=4pt, line width=0.8pt, inner sep=5pt},
+         lbl/.style={font=\sffamily\scriptsize\bfseries, text=#1}}
+\begin{document}\hyphenpenalty=10000\exhyphenpenalty=10000
+\begin{tikzpicture}[node distance=4mm and 6mm]
+% inputs
+\node[box, text width=31mm] (pq) {PQClean \emph{clean} C\\ML-KEM-512/768/1024\\ML-DSA-44/65/87};
+\node[box, text width=31mm, below=of pq] (pat) {Variant patcher\\(base, prefix, kslash, m,\\mb, k, all, allz)};
+\node[box, text width=31mm, below=of pat] (cc) {clang 18 / gcc 13\\RV32IM, ilp32, -O2/-Os};
+% simulator
+\node[box, text width=34mm, right=10mm of pq] (iss) {RV32IM ISS +\\custom-0 PQC instructions};
+\node[box, text width=34mm, below=of iss] (tm) {Cycle-level 5-stage\\in-order timing model\\(BP, M unit, caches, RAS)};
+\node[box, text width=34mm, below=of tm] (out) {Per-region cycles,\\per-function profile,\\per-PC latency map};
+% analyses
+\node[box, text width=31mm, right=10mm of iss] (dse) {E1--E5: profile, DSE,\\caches, ISE speed-up,\\unit latency};
+\node[box, text width=31mm, below=of dse] (leak) {E6: TVLA Welch $t$,\\effect size; E6b: leak\\localisation};
+\node[box, text width=31mm, below=of leak] (area) {E7: Yosys area of\\PQC units and core};
+% validation
+\node[box, text width=31mm, below=14mm of cc] (nat) {Native x86 build:\\outputs must match bit-exactly};
+\node[box, text width=34mm, right=10mm of nat] (rtl) {Author's RV32IM core RTL\\(Icarus Verilog): cycles\\and outputs must match};
+\node[box, text width=31mm, right=10mm of rtl] (unit) {PQC unit RTL checked\\against simulator and\\Python references};
+\draw[arr] (pq) -- (pat); \draw[arr] (pat) -- (cc);
+\draw[arr] (cc.east) -- ++(3mm,0) |- (iss.west);
+\draw[arr] (iss) -- (tm); \draw[arr] (tm) -- (out);
+\draw[arr] (out.east) -- ++(3mm,0) |- (dse.west); \draw[arr] (out.east) -- ++(3mm,0) |- (leak.west);
+\draw[arr] (cc) -- (nat);
+\draw[arr] (cc.east) -- ++(3mm,0) |- (rtl.west);
+\draw[arr, dashed] (rtl.north) -- (out.south);
+\draw[arr, dashed] (unit.north) -- (area.south);
+\begin{scope}[on background layer]
+\node[grp=cA, fit=(pq)(pat)(cc)] (g1) {}; \node[lbl=cA, above=0mm of g1] {Workloads and builds};
+\node[grp=cB, fit=(iss)(tm)(out)] (g2) {}; \node[lbl=cB, above=0mm of g2] {PQ-uArch simulator};
+\node[grp=cC, fit=(dse)(leak)(area)] (g3) {}; \node[lbl=cC, above=0mm of g3] {Experiments};
+\node[grp=cD, fit=(nat)(rtl)(unit)] (g4) {}; \node[lbl=cD, below=0mm of g4] {Validation};
+\end{scope}
+\end{tikzpicture}
+\end{document}

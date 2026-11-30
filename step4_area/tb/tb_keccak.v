@@ -15,7 +15,8 @@ module tb_keccak;
       for (w = 0; w < 50; w = w + 1) begin @(negedge clk); ld = 1; widx = w; wdata = v[t*100 + w]; end
       @(negedge clk); ld = 0; start = 1; @(negedge clk); start = 0; cyc = 1;
       while (busy) begin @(negedge clk); cyc = cyc + 1; end
-      for (w = 0; w < 50; w = w + 1) begin widx = w; #1; if (rdata !== v[t*100 + 50 + w]) errs = errs + 1; end
+      // read back: rdata is checked one clock after widx is set (works for async- and sync-read units)
+      for (w = 0; w < 50; w = w + 1) begin widx = w; @(negedge clk); if (rdata !== v[t*100 + 50 + w]) errs = errs + 1; end
       $display("vector %0d: permutation cycles=%0d", t, cyc);
     end
     $display("KECCAK_CHECK errors=%0d", errs); $finish;

@@ -1,0 +1,5 @@
+Cycle-level RV32IM model matches an FPGA core's RTL and board cycle for cycle
+PQC instructions added to the RTL core speed up ML-KEM and ML-DSA by 1.4-3.1x
+The multiplier dominates ML-KEM/ML-DSA speed; branch prediction adds about 5%
+GCC, not Clang, turns pre-2024 ML-KEM code into secret-dependent divisions
+Modular-arithmetic ISEs alone do not stop operand-dependent multiplier leaks
