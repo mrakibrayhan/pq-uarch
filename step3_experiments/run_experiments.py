@@ -215,6 +215,36 @@ def E6e():
     wcsv("E6e_leakage_levels_long.csv", rows)
 
 
+def _leak_ctl(a):
+    """E6f: E6c matrix plus TVLA controls. A/A test = Welch t between the even- and odd-indexed trials of the SAME class
+    (no true difference); per-class variance; zero-variance flag (t undefined or infinite)."""
+    import statistics as st
+    s, v, test, hw = a[:4]
+    suffix = a[4] if len(a) > 4 else ""
+    d = run(elf(s, v, f"leak{test}{suffix}"), **HW[hw])
+    cls, smp = d["vals"], d["samples"]
+    a0 = [x for c, x in zip(cls, smp) if c == 0]; a1 = [x for c, x in zip(cls, smp) if c == 1]
+    def tt(x, y):
+        t_ = welch(x, y); return "inf" if math.isinf(t_) else round(t_, 2)
+    aa0, aa1 = welch(a0[::2], a0[1::2]), welch(a1[::2], a1[1::2])
+    return dict(scheme=s, variant=v, test=("fixed-vs-random ct" if test == 1 else "valid-vs-invalid ct"), hw=hw,
+                n0=len(a0), n1=len(a1), var0=round(st.pvariance(a0), 3), var1=round(st.pvariance(a1), 3),
+                zero_var=int(st.pvariance(a0) == 0 and st.pvariance(a1) == 0),
+                t=tt(a0, a1), aa_t_class0=tt(a0[::2], a0[1::2]), aa_t_class1=tt(a1[::2], a1[1::2]),
+                aa_pass=int(abs(aa0) < 4.5 and abs(aa1) < 4.5),
+                delta_mean_cycles=round(st.fmean(a1) - st.fmean(a0), 2),
+                min0=min(a0), max0=max(a0), min1=min(a1), max1=max(a1))
+
+
+def E6f():
+    """ML-KEM-768, same matrix as E6c, with TVLA controls (A/A test, per-class variance, zero-variance handling)."""
+    hws = ["CT-ref", "EarlyDiv", "EarlyMul-rs2", "EarlyMul-any"]
+    jobs = [("ml-kem-768", v, t, hw, "k") for v in LONG for t in (1, 2) for hw in hws]
+    with Pool(NPROC) as p:
+        rows = p.map(_leak_ctl, jobs, chunksize=1)
+    wcsv("E6f_tvla_controls.csv", rows)
+
+
 # ------------------------------------------------------------------ E6b
 SECRET_PUBLIC = {"polyvec_decompress": "public (ciphertext u)", "poly_decompress": "public (ciphertext v)",
                  "shake128": "public (lengths)", "shake256": "public (lengths)"}
@@ -246,7 +276,7 @@ def E6b():
 
 if __name__ == "__main__":
     os.makedirs(RES, exist_ok=True)
-    todo = sys.argv[1:] or ["E1", "E2", "E3", "E4", "E5", "E6", "E6b", "E6c", "E6d", "E6e"]
+    todo = sys.argv[1:] or ["E1", "E2", "E3", "E4", "E5", "E6", "E6b", "E6c", "E6d", "E6e", "E6f"]
     meta = {}
     for e in todo:
         t0 = time.time(); print(f"[{e}] running ..."); globals()[e](); meta[e] = round(time.time() - t0, 1)

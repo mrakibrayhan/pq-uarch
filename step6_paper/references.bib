@@ -289,9 +289,8 @@
   year      = {2023},
   doi       = {10.1145/3576915.3623192}
 }
-% [CHECK WITH AUTHOR] CHECK authors and content
 @misc{phantom2026,
-  author       = {{[CHECK WITH AUTHOR: authors]}},
+  author       = {Anne, A. T.},
   title        = {Phantom Timing Leaks on {Cortex-M4}: A Pre-registered Evaluation of {ML-KEM}},
   howpublished = {Preprint, {IACR} Cryptology {ePrint} Archive, Paper 2026/2744},
   year         = {2026}
@@ -380,5 +379,80 @@
   author       = {Rayhan, Md. Rakib},
   title        = {{PQ-uArch}: Simulator, {RTL} Validation, Experiments and Data (software)},
   howpublished = {\url{https://github.com/mrakibrayhan/pq-uarch}, version 1.0},
+  year         = {2026}
+}
+
+% ---------------------------------------------------------------- added in v5 (literature check, 2026-12-01)
+% Entries below come from the literature report; fields marked CHECK were not confirmed against the publisher page.
+@article{zhang2025rv,
+  author  = {Zhang, Junhao and Yan, Zhiyuan and Huang, Junhao and Ko{\c{c}}, {\c{C}}etin Kaya},
+  title   = {Optimized Software Implementation of {Keccak}, {Kyber}, and {Dilithium} on {RV}\{32,64\}{IM}\{{B}\}\{{V}\}},
+  journal = {{IACR} Transactions on Cryptographic Hardware and Embedded Systems},
+  volume  = {2025}, number = {1}, pages = {632--655}, year = {2025},
+  doi     = {10.46586/tches.v2025.i1.632-655}
+}
+@article{clangover2024,
+  author = {Purnal, Antoon},
+  title  = {Compiler-introduced timing leak in the {Kyber} reference implementation ({Clangover}), {CVE-2024-37880}},
+  journal = {NIST pqc-forum post and PQShield blog},
+  year   = {2024},
+  note   = {\url{https://github.com/antoonpurnal/clangover}}
+}
+@misc{symbolic2023,
+  author       = {{Symbolic Software}},
+  title        = {{KyberSlash}: variable-time division in {Kyber} {K2SO} on {RISC-V} (blog post)},
+  howpublished = {\url{https://symbolic.software/blog/2023-12-19-kyberk2sovariabletiming/}},
+  year         = {2023}
+}
+@article{greconici2021,
+  author  = {Greconici, R{\u{a}}zvan Dani{\'e}l and Kannwischer, Matthias J. and Sprenkels, Amber},
+  title   = {Compact {Dilithium} Implementations on {Cortex-M3} and {Cortex-M4}},
+  journal = {{IACR} Transactions on Cryptographic Hardware and Embedded Systems},
+  volume  = {2021}, number = {1}, year = {2021}
+}
+@inproceedings{mohr2024,
+  author    = {Mohr, Gideon and Guarnieri, Marco and Reineke, Jan},
+  title     = {Synthesizing Hardware-Software Leakage Contracts for {RISC-V} Open-Source Processors},
+  booktitle = {Design, Automation \& Test in Europe ({DATE})},
+  year      = {2024},
+  doi       = {10.23919/DATE58400.2024.10546681}
+}
+@inproceedings{wang2025contracts,
+  author    = {Wang, Zilong and others},
+  title     = {Synthesis of Sound and Precise Leakage Contracts for Open-Source {RISC-V} Processors},
+  booktitle = {Proceedings of the 2025 {ACM} {SIGSAC} Conference on Computer and Communications Security ({CCS})},
+  pages     = {111--125}, year = {2025},
+  doi       = {10.1145/3719027.3765148}
+}
+@article{karl2025hash,
+  author  = {Karl, Patrick and Schupp, Jonas and Sigl, Georg},
+  title   = {Performance and Communication Cost of Hardware Accelerators for Hashing in Post-Quantum Cryptography},
+  journal = {{ACM} Transactions on Embedded Computing Systems},
+  volume  = {24}, number = {5}, year = {2025},
+  doi     = {10.1145/3676965}
+}
+@article{herdt2020vp,
+  author  = {Herdt, Vladimir and Gro{\ss}e, Daniel and Pieper, Pascal and Drechsler, Rolf},
+  title   = {{RISC-V} based virtual prototype: An extensible and configurable platform for the system-level},
+  journal = {Journal of Systems Architecture},
+  volume  = {109}, pages = {101756}, year = {2020},
+  doi     = {10.1016/j.sysarc.2020.101756}
+}
+@misc{saarinen2025keccak,
+  author       = {Saarinen, Markku-Juhani O.},
+  title        = {{PQCP} Support for {RISC-V} Vector, Future {Keccak} {ISE}},
+  howpublished = {{RISC-V} Summit North America, October 2025; \url{https://mjos.fi/doc/20251023-rvsna-pqcp-keccak.pdf}},
+  year         = {2025}
+}
+@misc{sparc2026,
+  author       = {{[CHECK WITH AUTHOR: authors, venue]}},
+  title        = {{SPARC}: pre-silicon power side-channel evaluation on {RISC-V} cores},
+  howpublished = {{arXiv}:2607.23218 (ICCAD 2026); CHECK: seen only in search snippets},
+  year         = {2026}
+}
+@misc{ibexdoc,
+  author       = {{lowRISC}},
+  title        = {Ibex documentation: Instruction Decode and Execute, multiplier and divider options},
+  howpublished = {\url{https://ibex-core.readthedocs.io}, CHECK wording before quoting},
   year         = {2026}
 }

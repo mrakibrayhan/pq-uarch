@@ -140,3 +140,5 @@ mul_hix=0 div=iter div_it=39` (serial multiplier) or `mul_it=4` (embedded multip
 ## Licence
 MIT for the PQ-uArch code and the author's core RTL. PQClean code keeps its own licences
 (see each `LICENSE`).
+
+| E6f | `results/E6f_tvla_controls.csv` | TVLA controls (A/A test, per-class variance) for the E6c matrix; run with `python3 step3_experiments/run_experiments.py E6f` (about 17 min) |

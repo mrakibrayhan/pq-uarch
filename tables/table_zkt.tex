@@ -1,0 +1,10 @@
+\begin{tabular}{lllcccccc}\toprule
+ & & & & \multicolumn{5}{c}{FvR or VvI flagged ($|t|>4.5$)}\\
+\cmidrule(lr){5-9}
+Hardware & Multiplier & Divider & Zkt MUL & \texttt{base} & \texttt{base-gccO2} & \texttt{prefix} & \texttt{prefix-gccO2} & \texttt{allz} \\\midrule
+CT-ref & single-cycle & fixed & yes & -- & -- & -- & -- & -- \\
+EarlyDiv & single-cycle & early-terminating & yes & -- & -- & -- & \checkmark & -- \\
+EarlyMul-rs2 & early-terminating on rs2 & fixed & no & -- & \checkmark & -- & \checkmark & -- \\
+EarlyMul-any & early-terminating on either operand & fixed & no & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}

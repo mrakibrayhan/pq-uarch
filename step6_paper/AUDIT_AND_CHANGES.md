@@ -257,3 +257,13 @@ Still open (you):
 - [CHECK WITH AUTHOR] Run `run_board_tests.bat ... pq` and `area\run_quartus_area.bat`. Send `results_pq\board_results.csv` and `quartus_area.csv`. I will then fill the Quartus v2/integrated-core cells, remove the two red marks in §5.4, and add the 4 board runs with the ISE core to Table `tab:board`.
 - [CHECK WITH AUTHOR] `results/E8_quartus_area.csv` still comes from screenshots; replace it with your real `quartus_area.csv`.
 - Rewrite the new paragraphs (marked red) in your own words.
+
+
+## 8. Change log, version 5 (2026-12-01)
+Driven by the literature and reviewer-risk report (Advanced Research task, 2026-11-19 to 2026-12-01).
+- references.bib: 11 entries added (zhang2025rv, clangover2024, symbolic2023, greconici2021, mohr2024, wang2025contracts, karl2025hash, herdt2020vp, saarinen2025keccak, sparc2026, ibexdoc); phantom2026 author filled. Fields marked CHECK were not confirmed on publisher pages (sparc2026, ibexdoc, DOIs of some entries).
+- New experiment E6f (results/E6f_tvla_controls.csv): E6c matrix with A/A test, per-class variance, zero-variance count. 88 runs: all pass A/A, 54 have zero variance in both classes.
+- New tables: table_zkt.tex (Zkt status of the four leakage configurations vs flagged builds), table_tvla_controls.tex, table_sota_cycles.tex (pqm4 vs this work; pqm4 values are from the report and marked CHECK).
+- main.tex: new Section 5.x "What Zkt does and does not cover" and "TVLA controls"; Table tab:sota; blue [AUTHOR TO WRITE] blanks with facts for: the compiler-study contribution (reframe as confirmation of KyberSlash), additional related work, Zkt text, TVLA text, comparison text, energy.
+- Not done (needs the author or hardware): energy/PowerPlay numbers, benchmarking Zhang et al. RV32IM code on the simulator, Clangover per-PC check text, run of E6f on key-pair seeds, citation DOIs, prose for all AUTHOR TO WRITE blanks.
+- Facts for the blanks: Zkt-compliant EarlyDiv core leaks on pre-2024 GCC code (yes) and not on Clang (no). PQClean snapshot uses cmov_int16 in poly_frommsg; no CT-ref build shows any timing variation (CHECK against Clangover's affected code before claiming immunity).

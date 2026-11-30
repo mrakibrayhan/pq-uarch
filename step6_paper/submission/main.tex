@@ -16,6 +16,8 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{xurl}
 \newcommand{\CHK}[1]{\textcolor{red}{[CHECK WITH AUTHOR: #1]}}
+\newcommand{\CHKs}{\textsuperscript{\textcolor{red}{[CHECK]}}}
+\newcommand{\AW}[1]{\textcolor{blue}{[AUTHOR TO WRITE: #1]}}
 \graphicspath{{./}}
 \input{facts.tex}
 \journal{Journal of Systems Architecture}
@@ -55,14 +57,14 @@ Large-scale quantum computers would break the RSA and elliptic-curve schemes tha
 
 For such a core, three design questions arise together. First, which microarchitecture features matter for these workloads: the multiplier, the divider, branch prediction or caches? Second, which lightweight ISEs give the most speed-up for their area once the final standards are used? Third, does code that is constant-time in C remain constant-time on the hardware that runs it? The third question became concrete with KyberSlash \cite{kyberslash2025}, where a division by the modulus, emitted by some compilers, leaked secret data through a variable-latency divider.
 
-Prior work has answered parts of these questions separately: ISEs and accelerators for Kyber and Dilithium on RISC-V \cite{alkim2020isa,fritzmann2020risqv,karl2023sig,miteloudi2023pqvalue}, ISEs for the final standards \cite{pqcuark2025,horcrux2025}, and timing leakage on fixed platforms \cite{kyberslash2025,mishra2026chips}. This paper studies the three questions in one validated framework, holding the source code fixed and changing one hardware or compiler parameter at a time.
+Prior work has answered parts of these questions separately: ISEs and accelerators for Kyber and Dilithium on RISC-V \cite{alkim2020isa,fritzmann2020risqv,karl2023sig,miteloudi2023pqvalue}, ISEs for the final standards \cite{pqcuark2025,horcrux2025}, and timing leakage on fixed platforms \cite{kyberslash2025,clangover2024,mishra2026chips}. This paper studies the three questions in one validated framework, holding the source code fixed and changing one hardware or compiler parameter at a time.
 
 The main contributions are:
 \begin{itemize}
 \item \textbf{A validated cycle-level framework.} PQ-uArch combines an RV32IM instruction-set simulator, a parameterised five-stage in-order timing model and custom PQC instructions. Its timing model matches the RTL of an FPGA-proven RV32IM pipelined core \cite{rayhan2026core} with zero cycle error in \FactValRuns{} held-out runs, which include complete ML-KEM-512/768 and ML-DSA-44 executions, two compilers and two multiplier options. Six kernel runs on the core implemented on a Cyclone~IV FPGA board give the same cycle counts, and so do \FactIseRuns{} further runs on the RTL core extended with our arithmetic instructions.
 \item \textbf{FIPS-final baselines and a design-space exploration.} We report cycle counts and profiles of the PQClean \cite{pqclean} implementations of all six ML-KEM and ML-DSA parameter sets on a parameterised RV32IM pipeline, and explore 36 cores formed by four branch predictors, three multipliers and three memory systems.
 \item \textbf{ISEs with RTL-verified units synthesised for ASIC-style estimates and two FPGA families.} We evaluate modular-multiplication, Barrett, packed-butterfly, ML-DSA Montgomery and Keccak-f[1600] instructions, including a lane-serial Keccak unit with its state in block RAM, together with their synthesised area and a sweep of the Keccak instruction latency. The arithmetic instructions are integrated into the RTL core, where they speed up the complete schemes by \FactIseFullMin--\FactIseFullMax$\times$.
-\item \textbf{A compiler study.} We show that GCC 13 turns the pre-2024 C source of ML-KEM into secret-dependent division instructions at both -O2 and -Os, whereas Clang 18 does not.
+\item \textbf{A compiler study.} \AW{one or two sentences. Facts: KyberSlash (kyberslash2025) and symbolic2023 already report that GCC emits division instructions for Kyber on RISC-V, so present the GCC 13 result as a cycle-exact, per-PC confirmation and quantification, not a discovery. What is new here: the same source on Clang 18 shows no division; the |t| and the number of leaking instruction addresses per divider policy; a Zkt-compliant core still leaks (Section~\ref{sec:zkt}).}
 \item \textbf{Timing leakage as a function of individual microarchitecture knobs.} We measure the timing leakage of ML-KEM decapsulation while toggling one data-dependent hardware feature at a time, under two compilers, with and without ISEs, for all three security levels and six key pairs, and locate each leak to the function that causes it.
 \end{itemize}
 The novelty lies in the combination: to our knowledge, this is the first study that measures performance, ISE benefit and timing leakage of the FIPS 203/204 code on one cycle-validated in-order RISC-V model, and that shows how the compiler and the ISE choice change which data-dependent hardware features leak.
@@ -110,6 +112,8 @@ The ratified RISC-V scalar cryptography extensions cover AES and SHA-2 but not S
 
 \textbf{Timing leakage.}
 KyberSlash \cite{kyberslash2025} showed that divisions emitted by compilers leak on real processors, and Großschädl et al.\ \cite{grossschadl2009} showed the risk of early-terminating multipliers. Mishra et al.\ \cite{mishra2026chips} ran leakage tests across several open-source RISC-V cores, but not on PQC code. Leakage contracts formalise which instructions may have data-dependent timing and have been verified on RISC-V cores \cite{leave2023}. A pre-registered study evaluated ML-KEM implementations on one Cortex-M4 \cite{phantom2026}. Simulator validation in the RISC-V gem5 work used micro-benchmarks and comparison with RTL or FPGA runs \cite{roelke2017risc5,ta2018gem5}.
+
+\textbf{Additional related work.} \AW{add one short paragraph. Facts to place: (i) software baseline on RV32IM: Zhang et al.\ \cite{zhang2025rv} (optimised Keccak, Kyber, Dilithium), which this paper does not benchmark; say why or run it; (ii) Karl et al.\ \cite{karl2025hash} on hashing accelerators; (iii) compiler-introduced leaks: Clangover \cite{clangover2024} (CVE-2024-37880, Clang 15--18, secret-dependent branch in \texttt{poly\_frommsg}) and the GCC note \cite{symbolic2023}; (iv) variable-time multipliers in PQC: Greconici et al.\ \cite{greconici2021}; (v) leakage contracts \cite{leave2023,mohr2024,wang2025contracts}: our configurations are instances of a contract violation; (vi) simulator in JSA: Herdt et al.\ \cite{herdt2020vp}; (vii) Keccak standardisation talk \cite{saarinen2025keccak}; (viii) power-side pre-silicon work \cite{sparc2026}, which is complementary (power, not timing).}
 
 \textbf{Gap.}
 Existing ISE studies each evaluate a single core, mostly with pre-standard code, and do not examine how their instructions interact with timing leakage. Leakage studies use fixed hardware or fixed code, so they cannot separate the effect of one microarchitecture feature or one compiler. No prior work found in our review evaluates the final FIPS 203/204 code on one cycle-validated in-order model across a microarchitecture design space, ISEs with synthesised units, and timing leakage. PQ-uArch fills this gap by changing one parameter at a time while holding the source code fixed, and by validating the timing model against RTL.
@@ -468,6 +472,30 @@ The effects are small in absolute terms (tens of cycles out of about $10^6$), bu
 \resizebox{\linewidth}{!}{\input{table_leak_seeds.tex}}
 \end{table}
 
+\subsection{TVLA controls}\label{sec:tvla-controls}
+Experiment E6f repeats the E6c matrix (ML-KEM-768, 1000 trials) and adds three controls: an A/A test, in which each class is split into its even- and odd-numbered trials and the two halves are compared (no true difference exists, so $|t|>4.5$ would indicate a flawed test), the variance of each class, and the number of runs in which both classes have zero variance. Table~\ref{tab:tvlactl} gives the result: of \FactAaRuns{} runs, \FactAaPass{} pass the A/A test, \FactAaZeroVar{} have zero variance in both classes, and \FactAaInfT{} give an infinite $t$.
+
+\begin{table}[!htbp]
+\centering
+\caption{TVLA controls for ML-KEM-768 decapsulation (E6f).}\label{tab:tvlactl}
+\small
+\input{table_tvla_controls.tex}
+\end{table}
+
+\AW{short text. Facts: a deterministic simulator has no measurement noise, which avoids the few-cycle artefacts reported on a Cortex-M4 \cite{phantom2026}; but class variance can be zero, where $t$ is undefined or infinite (our rule: t=0 for equal means, inf otherwise); explain how A/A results relate to that; give an exploitability argument (cycles of separation per class, see $\Delta\bar c$ in Table~\ref{tab:leakeff}).}
+
+\subsection{What Zkt does and does not cover}\label{sec:zkt}
+Table~\ref{tab:zkt} labels each leakage configuration with the Zkt contract \cite{riscvzkt} and shows which code builds are flagged on it. The labels follow from the model: Zkt lists \texttt{mul}, \texttt{mulh}, \texttt{mulhsu} and \texttt{mulhu} and excludes \texttt{div}, \texttt{divu}, \texttt{rem} and \texttt{remu}, so a multiplier that terminates early violates it and an early-terminating divider is outside it.
+
+\begin{table}[!htbp]
+\centering
+\caption{Zkt status of the leakage hardware configurations (ML-KEM-768, 1000 trials) and builds flagged by FvR or VvI. The flag of \texttt{allz} on the either-operand multiplier comes from the public ciphertext (Section~\ref{sec:leak}).}\label{tab:zkt}
+\small
+\resizebox{\linewidth}{!}{\input{table_zkt.tex}}
+\end{table}
+
+\AW{short subsection text. Facts: on the Zkt-compliant EarlyDiv core, pre-2024 GCC code leaks (\FactZktDivGccLeak) and pre-2024 Clang code does not (\FactZktDivClangLeak), so Zkt alone does not protect against compiler-introduced divisions; the rs2-based and either-operand multipliers violate Zkt; branch predictors and caches are outside Zkt by design; the custom-0 instructions have fixed latency by construction (state this, and say how it was tested); Ibex documents an rs2-dependent slow multiplier and early divide-by-zero exit (\cite{ibexdoc}, check wording).}
+
 \subsection{Comparison with existing works}\label{sec:comparison}
 Table~\ref{tab:compare} compares this work with existing RISC-V PQC extensions, using the values reported by the cited works. The numbers are not directly comparable: the works use different cores, scheme versions, software baselines and area technologies. Our speed-ups are measured against the portable \emph{clean} code on a simulated textbook pipeline, and our area is a Yosys estimate relative to a 30.7~kGE core.
 
@@ -490,6 +518,15 @@ This work & ML-KEM, ML-DSA (FIPS) & simulated RV32IM 5-stage & modmul, butterfly
 \end{tabular}
 \end{table}
 
+\begin{table}[!htbp]
+\centering
+\caption{Cycle counts of complete operations on the Cortex-M4 (pqm4, from the literature report) and on the simulated C2-Emb core of this work. Not directly comparable: different ISAs, compilers, memories and clock frequency.}\label{tab:sota}
+\footnotesize
+\resizebox{\linewidth}{!}{\input{table_sota_cycles.tex}}
+\end{table}
+
+\AW{short text. Facts: pqm4 \texttt{clean} is PQClean C compiled for Cortex-M4 and the only fair cross-ISA reference; \texttt{m4fspeed}/\texttt{m4f} use hand-written assembly; pqm4 numbers change per commit, so cite the commit and the date you read it (CHECK: the report read the master branch in November 2026); ML-DSA signing is a mean over rejection-sampling iterations; also place HORCRUX (ML-KEM-768 260k/289k/426k cycles, Keccak-f[1600] 385 cycles), PQ.V.ALU.E (NTT 2,577, INTT 3,851 cycles, +16\% area), PQCUARK (Keccak 12 cycles per permutation) in the discussion; Zhang et al.\ \cite{zhang2025rv} is the missing RV32IM software baseline.}
+
 %% =====================================================================
 \section{Discussion, limitations and future work}\label{sec:disc}
 
@@ -499,7 +536,7 @@ This work & ML-KEM, ML-DSA (FIPS) & simulated RV32IM 5-stage & modmul, butterfly
 \begin{itemize}
 \item The timing model was validated cycle-exactly against one RTL core in one configuration (static prediction, no caches). The predictor and cache models were checked with micro-benchmarks only, so results for C2-Emb and C3-App are not validated against RTL.
 \item The early-terminating multiplier and divider are behavioural models of published behaviour, not RTL of specific commercial cores.
-\item The ASIC-style area figures are Yosys generic-flow estimates with fixed gate weights, not results from a standard-cell library. FPGA results come from Quartus, for each block alone and for the core with the modular instructions integrated; no power or energy was measured.
+\item The ASIC-style area figures are Yosys generic-flow estimates with fixed gate weights, not results from a standard-cell library. FPGA results come from Quartus, for each block alone and for the core with the modular instructions integrated; no power or energy was measured. \AW{energy: report Quartus PowerPlay power at a stated toggle rate and energy per operation = cycles $\times$ power / $f_{max}$, or state clearly that it is out of scope.}
 \item The modular instructions and \texttt{pq.cmul} were integrated into the RTL core and validated cycle-exactly on the NTT kernels and the complete schemes; \texttt{pq.keccak} was not integrated, and its latency comes from the unit RTL and an assumed 32-bit state transfer. The design-space exploration assumes two cycles for \texttt{pq.kct}/\texttt{pq.kgs} and \texttt{pq.dmul}, one more than the integrated core, so its ISE speed-ups are conservative for these instructions.
 \item The leakage analysis covers timing only, in a deterministic simulator, for ML-KEM decapsulation; power and electromagnetic channels and ML-DSA were not studied. The operand class in Table~\ref{tab:loc} was assigned by inspection, not by taint tracking. The 1000-trial ML-KEM-768 runs were repeated for six key pairs; the results show input dependence of the decapsulation time, not a key-recovery attack.
 \item Only the portable PQClean \emph{clean} code and two compilers (Clang 18.1.3 and GCC 13.2.0) were studied; optimised assembly implementations were not.

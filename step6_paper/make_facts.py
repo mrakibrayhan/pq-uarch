@@ -328,5 +328,78 @@ def table_ise_rtl_and_seeds():
     print("v4 tables written")
 
 
+def table_v5():
+    """v5: Zkt labelling table, TVLA-controls table (E6f), comparison with pqm4 and published ISE cycle counts."""
+    extra = {}
+    # ---- Zkt labelling (by construction of the model) joined with measured leak flags (E6c)
+    c = pd.read_csv(os.path.join(R, "E6c_leakage_long.csv"))
+    cfg = [("CT-ref", "single-cycle", "yes", "fixed", "n/a"),
+           ("EarlyDiv", "single-cycle", "yes", "early-terminating", "outside Zkt"),
+           ("EarlyMul-rs2", "early-terminating on rs2", "no", "fixed", "n/a"),
+           ("EarlyMul-any", "early-terminating on either operand", "no", "fixed", "n/a")]
+    builds = [("base", "clang"), ("base-gccO2", "gcc"), ("prefix", "clang"), ("prefix-gccO2", "gcc"), ("allz", "clang")]
+    with open(os.path.join(T, "table_zkt.tex"), "w") as f:
+        f.write("\\begin{tabular}{lllcccccc}\\toprule\n & & & & \\multicolumn{5}{c}{FvR or VvI flagged ($|t|>4.5$)}\\\\\n"
+                "\\cmidrule(lr){5-9}\nHardware & Multiplier & Divider & Zkt MUL & "
+                + " & ".join(f"\\texttt{{{b}}}" for b, _ in builds) + " \\\\\\midrule\n")
+        for hw, mul, zk, dv, dz in cfg:
+            cells = []
+            for b, _ in builds:
+                r = c[(c.variant == b) & (c.hw == hw)]
+                cells.append("\\checkmark" if r.leak.max() else "--")
+            f.write(f"{hw} & {mul} & {dv} & {zk} & " + " & ".join(cells) + " \\\\\n")
+        f.write("\\bottomrule\n\\end{tabular}\n")
+    zk = {}
+    for hw, mul, z, dv, dz in cfg:
+        zk[hw] = z
+    # ZktPreLeak: a Zkt-compliant core (single-cycle mul) still leaks on pre-2024 gcc code through its divider
+    r = c[(c.hw == "EarlyDiv") & (c.variant == "prefix-gccO2")]
+    extra["ZktDivGccLeak"] = "yes" if r.leak.max() else "no"
+    r = c[(c.hw == "EarlyDiv") & (c.variant == "prefix")]
+    extra["ZktDivClangLeak"] = "yes" if r.leak.max() else "no"
+    # ---- TVLA controls
+    p = os.path.join(R, "E6f_tvla_controls.csv")
+    if os.path.exists(p):
+        d = pd.read_csv(p)
+        d["leak"] = [int(str(x) == "inf" or abs(float(x)) > 4.5) for x in d.t]
+        with open(os.path.join(T, "table_tvla_controls.tex"), "w") as f:
+            f.write("\\begin{tabular}{lrrrrr}\\toprule\nHardware & runs & zero variance (both classes) & A/A passed & flagged by $t$ & $\\max|t_{AA}|$ \\\\\\midrule\n")
+            for hw in ["CT-ref", "EarlyDiv", "EarlyMul-rs2", "EarlyMul-any"]:
+                g = d[d.hw == hw]
+                aa = [abs(float(x)) for x in list(g.aa_t_class0) + list(g.aa_t_class1) if str(x) != "inf"]
+                f.write(f"{hw} & {len(g)} & {int(g.zero_var.sum())} & {int(g.aa_pass.sum())} & {int(g.leak.sum())} & {max(aa):.2f} \\\\\n")
+            f.write("\\bottomrule\n\\end{tabular}\n")
+        extra.update(AaRuns=str(len(d)), AaPass=str(int(d.aa_pass.sum())), AaZeroVar=str(int(d.zero_var.sum())),
+                     AaInfT=str(int(sum(str(x) == "inf" for x in d.t))))
+    # ---- comparison with pqm4 and published cycle counts (ML-KEM-768 / ML-DSA-65); external values are from the literature report
+    e4 = pd.read_csv(os.path.join(R, "E4_extensions.csv"))
+    def ours(core, var, scheme, op):
+        r = e4[(e4.core == core) & (e4.variant == var) & (e4.scheme == scheme) & (e4.op == op)]
+        return int(r.cycles.iloc[0])
+    rows = [("pqm4 Cortex-M4 \\texttt{clean} (PQClean C)", (988722, 1138225, 1387984), (3205533, 12359056, 3377305)),
+            ("pqm4 Cortex-M4 \\texttt{m4fspeed}/\\texttt{m4f} (assembly)", (642096, 658754, 707827), (2516006, 6193171, 2415944))]
+    ours_rows = []
+    for core in ["C2-Emb"]:
+        for var, lab in [("base", "\\texttt{base} (PQClean C)"), ("all", "\\texttt{all}"), ("all-ls", "\\texttt{all-ls}")]:
+            ours_rows.append((f"This work, {core}, {lab}",
+                              tuple(ours(core, var, "ml-kem-768", o) for o in ["KeyGen", "Encaps", "Decaps"]),
+                              tuple(ours(core, var, "ml-dsa-65", o) for o in ["KeyGen", "Sign", "Verify"])))
+    with open(os.path.join(T, "table_sota_cycles.tex"), "w") as f:
+        f.write("\\begin{tabular}{lrrrrrr}\\toprule\n & \\multicolumn{3}{c}{ML-KEM-768} & \\multicolumn{3}{c}{ML-DSA-65}\\\\\n"
+                "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\nSystem & KeyGen & Encaps & Decaps & KeyGen & Sign & Verify \\\\\\midrule\n")
+        for lab, k, s in rows:
+            f.write(lab + " \\CHKs{} & " + " & ".join(f"{x:,}" for x in k + s) + " \\\\\n")
+        f.write("\\midrule\n")
+        for lab, k, s in ours_rows:
+            f.write(lab + " & " + " & ".join(f"{x:,}" for x in k + s) + " \\\\\n")
+        f.write("\\bottomrule\n\\end{tabular}\n")
+    if extra:
+        with open(os.path.join(H, "facts.tex"), "a") as f:
+            for k, v in extra.items():
+                f.write(f"\\newcommand{{\\Fact{k}}}{{{v}}}\n")
+    print("v5 tables written", extra)
+
+
 if __name__ == "__main__":
     table_ise_rtl_and_seeds()
+    table_v5()

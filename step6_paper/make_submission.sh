@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 python3 make_facts.py > /dev/null
 rm -rf submission && mkdir submission
 cp main.tex references.bib facts.tex highlights.txt submission/
-for t in area baseline_vs_pqm4 board calibration compiler cores leak_effect leak_localisation quartus_area rtl_validation ise_rtl leak_seeds leak_levels; do cp ../tables/table_$t.tex submission/; done
+for t in area baseline_vs_pqm4 board calibration compiler cores leak_effect leak_localisation quartus_area rtl_validation ise_rtl leak_seeds leak_levels zkt tvla_controls sota_cycles; do cp ../tables/table_$t.tex submission/; done
 cd submission
 sed -i 's#\\input{../tables/#\\input{#g; s#\\graphicspath{{../figures/}}#\\graphicspath{{./}}#' main.tex
 i=1
