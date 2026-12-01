@@ -142,3 +142,6 @@ MIT for the PQ-uArch code and the author's core RTL. PQClean code keeps its own 
 (see each `LICENSE`).
 
 | E6f | `results/E6f_tvla_controls.csv` | TVLA controls (A/A test, per-class variance) for the E6c matrix; run with `python3 step3_experiments/run_experiments.py E6f` (about 17 min) |
+
+## Citation
+Archived on Zenodo (all versions): [10.5281/zenodo.24718501](https://doi.org/10.5281/zenodo.24718501). Release v1.0.0: 10.5281/zenodo.24718502.

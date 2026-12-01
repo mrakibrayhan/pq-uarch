@@ -271,3 +271,4 @@ Driven by the literature and reviewer-risk report (Advanced Research task, 2026-
 ## 9. Change log, version 5.1 (2026-12-01, evening)
 - Result files checked: the uploaded board screenshot (six kernels, ALL MATCH) and Quartus screenshot (14 rows) agree with results/V3_board_EP4CE6.csv and results/E8_quartus_area.csv (0 mismatches). They come from the earlier kit (no pq kernels, lane-serial v1 with registers, base core only). Still missing: the pq-kit board run, the v2 lane-serial row and the integrated-core row. Those CHK notes remain.
 - The six [AUTHOR TO WRITE] blanks now hold draft text written with AI help, shown in teal (\AIDRAFT). The author rewrites or deletes each one; a draft is not final prose.
+- v5.2: Zenodo DOI 10.5281/zenodo.24718501 (concept; release v1.0.0 = 10.5281/zenodo.24718502) added to the data statement, bib, CITATION.cff, README.
