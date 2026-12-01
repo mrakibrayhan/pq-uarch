@@ -267,3 +267,7 @@ Driven by the literature and reviewer-risk report (Advanced Research task, 2026-
 - main.tex: new Section 5.x "What Zkt does and does not cover" and "TVLA controls"; Table tab:sota; blue [AUTHOR TO WRITE] blanks with facts for: the compiler-study contribution (reframe as confirmation of KyberSlash), additional related work, Zkt text, TVLA text, comparison text, energy.
 - Not done (needs the author or hardware): energy/PowerPlay numbers, benchmarking Zhang et al. RV32IM code on the simulator, Clangover per-PC check text, run of E6f on key-pair seeds, citation DOIs, prose for all AUTHOR TO WRITE blanks.
 - Facts for the blanks: Zkt-compliant EarlyDiv core leaks on pre-2024 GCC code (yes) and not on Clang (no). PQClean snapshot uses cmov_int16 in poly_frommsg; no CT-ref build shows any timing variation (CHECK against Clangover's affected code before claiming immunity).
+
+## 9. Change log, version 5.1 (2026-12-01, evening)
+- Result files checked: the uploaded board screenshot (six kernels, ALL MATCH) and Quartus screenshot (14 rows) agree with results/V3_board_EP4CE6.csv and results/E8_quartus_area.csv (0 mismatches). They come from the earlier kit (no pq kernels, lane-serial v1 with registers, base core only). Still missing: the pq-kit board run, the v2 lane-serial row and the integrated-core row. Those CHK notes remain.
+- The six [AUTHOR TO WRITE] blanks now hold draft text written with AI help, shown in teal (\AIDRAFT). The author rewrites or deletes each one; a draft is not final prose.
