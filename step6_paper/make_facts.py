@@ -228,7 +228,7 @@ def table_board_quartus():
     with open(os.path.join(T, "table_quartus_area.tex"), "w") as f:
         f.write("\\begin{tabular}{lrrrrrrrr}\\toprule\n & \\multicolumn{4}{c}{Cyclone IV E (EP4CE22F17C6)} & \\multicolumn{4}{c}{Cyclone V (5CSEMA5F31C6)}\\\\\n"
                 "\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}\nBlock & LEs & Regs & 9-bit mult. & $F_{\\max}$ & ALMs & Regs & DSP & $F_{\\max}$ \\\\\\midrule\n")
-        for blk in names:
+        for blk in [b for b in names if b in set(q.block)]:
             cells = ""
             for fam in ["Cyclone IV E", "Cyclone V"]:
                 c = q[(q.block == blk) & (q.family == fam)]
@@ -376,8 +376,8 @@ def table_v5():
     def ours(core, var, scheme, op):
         r = e4[(e4.core == core) & (e4.variant == var) & (e4.scheme == scheme) & (e4.op == op)]
         return int(r.cycles.iloc[0])
-    rows = [("pqm4 Cortex-M4 \\texttt{clean} (PQClean C)", (988722, 1138225, 1387984), (3205533, 12359056, 3377305)),
-            ("pqm4 Cortex-M4 \\texttt{m4fspeed}/\\texttt{m4f} (assembly)", (642096, 658754, 707827), (2516006, 6193171, 2415944))]
+    rows = [("pqm4 Cortex-M4 \\texttt{clean} (PQClean C)", (988722, 1138225, 1387984), None),
+            ("pqm4 Cortex-M4 \\texttt{m4fspeed}/\\texttt{m4f} (assembly)", (642096, 658754, 707827), None)]
     ours_rows = []
     for core in ["C2-Emb"]:
         for var, lab in [("base", "\\texttt{base} (PQClean C)"), ("all", "\\texttt{all}"), ("all-ls", "\\texttt{all-ls}")]:
@@ -388,7 +388,7 @@ def table_v5():
         f.write("\\begin{tabular}{lrrrrrr}\\toprule\n & \\multicolumn{3}{c}{ML-KEM-768} & \\multicolumn{3}{c}{ML-DSA-65}\\\\\n"
                 "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\nSystem & KeyGen & Encaps & Decaps & KeyGen & Sign & Verify \\\\\\midrule\n")
         for lab, k, s in rows:
-            f.write(lab + " \\CHKs{} & " + " & ".join(f"{x:,}" for x in k + s) + " \\\\\n")
+            f.write(lab + " & " + " & ".join(f"{x:,}" for x in k) + " & \\multicolumn{3}{c}{not compared} \\\\\n")
         f.write("\\midrule\n")
         for lab, k, s in ours_rows:
             f.write(lab + " & " + " & ".join(f"{x:,}" for x in k + s) + " \\\\\n")

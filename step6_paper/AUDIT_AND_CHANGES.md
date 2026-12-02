@@ -272,3 +272,9 @@ Driven by the literature and reviewer-risk report (Advanced Research task, 2026-
 - Result files checked: the uploaded board screenshot (six kernels, ALL MATCH) and Quartus screenshot (14 rows) agree with results/V3_board_EP4CE6.csv and results/E8_quartus_area.csv (0 mismatches). They come from the earlier kit (no pq kernels, lane-serial v1 with registers, base core only). Still missing: the pq-kit board run, the v2 lane-serial row and the integrated-core row. Those CHK notes remain.
 - The six [AUTHOR TO WRITE] blanks now hold draft text written with AI help, shown in teal (\AIDRAFT). The author rewrites or deletes each one; a draft is not final prose.
 - v5.2: Zenodo DOI 10.5281/zenodo.24718501 (concept; release v1.0.0 = 10.5281/zenodo.24718502) added to the data statement, bib, CITATION.cff, README.
+
+## 10. Change log, version 5.3 (2026-12-02)
+- Resolved the CHECK notes that could be settled from sources: Ibex wording (docs: MUL stalls clog2(op_b) cycles on the slow multiplier, division 1 or 37 cycles, data-independent-timing option removes the early exits), pqm4 ML-KEM-768 clean and m4fspeed cycle counts (benchmarks.md), PQCUARK two Keccak rounds per cycle, poly_frommsg uses cmov_int16, E6c is the default seed (E6d = seeds 1-5), ML-DSA signing = average over ten messages after one warm-up.
+- Removed unverified numbers (HORCRUX cycle counts, PQ.V.ALU.E NTT cycles/area, pqm4 ML-DSA rows) and the false statement that the integrated core was compiled in Quartus; the v2 lane-serial and integrated-core rows are no longer in the Quartus table (not run).
+- Bibliography: SPARC, OTBN 2025/2028 and Mishra et al. author lists filled.
+- Still open: co-authors and roles (CRediT), funding statement, Quartus and pq board reruns, rewriting the teal draft text.
