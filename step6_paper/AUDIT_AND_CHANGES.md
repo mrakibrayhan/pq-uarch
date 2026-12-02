@@ -278,3 +278,6 @@ Driven by the literature and reviewer-risk report (Advanced Research task, 2026-
 - Removed unverified numbers (HORCRUX cycle counts, PQ.V.ALU.E NTT cycles/area, pqm4 ML-DSA rows) and the false statement that the integrated core was compiled in Quartus; the v2 lane-serial and integrated-core rows are no longer in the Quartus table (not run).
 - Bibliography: SPARC, OTBN 2025/2028 and Mishra et al. author lists filled.
 - Still open: co-authors and roles (CRediT), funding statement, Quartus and pq board reruns, rewriting the teal draft text.
+
+## 11. Version 5.4 (2026-12-02)
+- Sole author, no supervisor, no external funding confirmed by the author; the two CHECK notes removed. Draft text (formerly teal) now prints black; locations listed in the chat reply and by \AIDRAFT in main.tex.
