@@ -1,0 +1,5 @@
+kernel,mul_fast,board_cycles,rtl_cycles,sim_cycles,diff_cycles,error_pct,board_instr,expected_instr,halted,fault,a0_board,a0_expected,hash_match
+ML-KEM NTT+INTT x2 (mb),0,145089,145089,145089,0,0.0,63163,63163,1,0,8ca179f7,8ca179f7,1
+ML-KEM NTT+INTT x2 (mb),1,81601,81601,81601,0,0.0,63163,63163,1,0,8ca179f7,8ca179f7,1
+ML-DSA NTT+INTT (m),0,81010,81010,81010,0,0.0,36971,36971,1,0,c1c25f7d,c1c25f7d,1
+ML-DSA NTT+INTT (m),1,49266,49266,49266,0,0.0,36971,36971,1,0,c1c25f7d,c1c25f7d,1

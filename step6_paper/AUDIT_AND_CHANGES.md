@@ -285,3 +285,4 @@ Driven by the literature and reviewer-risk report (Advanced Research task, 2026-
 ## Change log, v5.5 (6 Dec 2026)
 - Quartus rerun merged into E8_quartus_area.csv: lane-serial v2 and integrated core. Block-RAM mapping of v2 confirmed (3,200 memory bits). Integrated core Fmax 29.6 MHz (Cyclone IV E) and 35.3 MHz (Cyclone V); text and limitations updated.
 - pq board test (results_pq) still pending.
+- pq board test done: 4 runs (kernels 2-3 with integrated instructions, both multipliers), all zero cycle error, hashes match (V3b_board_EP4CE6_pq.csv). Paper now reports ten board runs.

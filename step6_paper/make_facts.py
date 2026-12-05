@@ -212,6 +212,8 @@ if __name__ == "__main__":
 # ------------------------------------------------------------------ board and Quartus tables (v3)
 def table_board_quartus():
     b = pd.read_csv(os.path.join(R, "V3_board_EP4CE6.csv"))
+    b2 = pd.read_csv(os.path.join(R, "V3b_board_EP4CE6_pq.csv"))
+    b = pd.concat([b, b2[b.columns.intersection(b2.columns)]], ignore_index=True)
     with open(os.path.join(T, "table_board.tex"), "w") as f:
         f.write("\\begin{tabular}{llrrrrc}\\toprule\nKernel & Multiplier & Board cycles & RTL cycles & PQ-uArch cycles & Difference & Hash match \\\\\\midrule\n")
         for _, r in b.iterrows():
