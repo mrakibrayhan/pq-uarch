@@ -13,3 +13,7 @@ pq_keccak_ls_v1,Cyclone IV E,6585,LE,3858,0,0,9-bit mult.,53.1
 pq_keccak_ls_v1,Cyclone V,2927,ALM,3858,0,0,DSP block,53.7
 rv32m_mul,Cyclone IV E,126,LE,0,0,8,9-bit mult.,
 rv32m_mul,Cyclone V,90,ALM,0,0,3,DSP block,
+cpu_top_pipe_riscv_with_PQ_ISE,Cyclone IV E,3088,LE,549,7168,34,9-bit mult.,29.6
+cpu_top_pipe_riscv_with_PQ_ISE,Cyclone V,1349,ALM,549,7168,21,DSP block,35.3
+pq_keccak_ls,Cyclone IV E,2330,LE,659,3200,0,9-bit mult.,56.5
+pq_keccak_ls,Cyclone V,1097,ALM,659,3200,0,DSP block,56.4

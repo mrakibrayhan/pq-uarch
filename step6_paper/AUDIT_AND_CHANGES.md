@@ -281,3 +281,7 @@ Driven by the literature and reviewer-risk report (Advanced Research task, 2026-
 
 ## 11. Version 5.4 (2026-12-02)
 - Sole author, no supervisor, no external funding confirmed by the author; the two CHECK notes removed. Draft text (formerly teal) now prints black; locations listed in the chat reply and by \AIDRAFT in main.tex.
+
+## Change log, v5.5 (6 Dec 2026)
+- Quartus rerun merged into E8_quartus_area.csv: lane-serial v2 and integrated core. Block-RAM mapping of v2 confirmed (3,200 memory bits). Integrated core Fmax 29.6 MHz (Cyclone IV E) and 35.3 MHz (Cyclone V); text and limitations updated.
+- pq board test (results_pq) still pending.
