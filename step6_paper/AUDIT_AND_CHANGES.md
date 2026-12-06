@@ -286,3 +286,4 @@ Driven by the literature and reviewer-risk report (Advanced Research task, 2026-
 - Quartus rerun merged into E8_quartus_area.csv: lane-serial v2 and integrated core. Block-RAM mapping of v2 confirmed (3,200 memory bits). Integrated core Fmax 29.6 MHz (Cyclone IV E) and 35.3 MHz (Cyclone V); text and limitations updated.
 - pq board test (results_pq) still pending.
 - pq board test done: 4 runs (kernels 2-3 with integrated instructions, both multipliers), all zero cycle error, hashes match (V3b_board_EP4CE6_pq.csv). Paper now reports ten board runs.
+- v5.7: Zenodo release v1.1.0 (10.5281/zenodo.24887392, commit afe506f) cited in data statement and bib; concept DOI 10.5281/zenodo.24718501 kept in CITATION.cff and README.
