@@ -143,7 +143,7 @@ This work & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \ch
 \section{PQ-uArch framework and methodology}\label{sec:method}
 
 \subsection{Overview}\label{sec:overview}
-Fig.~\ref{fig:framework} shows the framework. The PQClean \emph{clean} implementations \cite{pqclean} (commit 0586a824) of ML-KEM-512/768/1024 and ML-DSA-44/65/87 are copied and patched into code variants (Section~\ref{sec:variants}). Each variant is compiled for RV32IM (\texttt{-march=rv32im -mabi=ilp32}) with Clang 18.1.3 \cite{llvm2004} or GCC 13.2.0 \cite{gcc}, linked with a minimal freestanding run-time library, and executed on the PQ-uArch simulator. The same sources are also compiled natively for x86 to check outputs, and selected binaries are run on the RTL of the author's RV32IM core to check timing. Parts of the simulator, the experiment and figure scripts and the PQC unit RTL were developed with the assistance of the generative AI model Claude (Anthropic, Claude Opus 5.5); all of this code was checked by the functional, micro-benchmark and RTL validation steps of Section~\ref{sec:val-method}, and the author reviewed it and takes responsibility for it.
+Fig.~\ref{fig:framework} shows the framework. The PQClean \emph{clean} implementations \cite{pqclean} (commit 0586a824) of ML-KEM-512/768/1024 and ML-DSA-44/65/87 are copied and patched into code variants (Section~\ref{sec:variants}). Each variant is compiled for RV32IM (\texttt{-march=rv32im -mabi=ilp32}) with Clang 18.1.3 \cite{llvm2004} or GCC 13.2.0 \cite{gcc}, linked with a minimal freestanding run-time library, and executed on the PQ-uArch simulator. The same sources are also compiled natively for x86 to check outputs, and selected binaries are run on the RTL of the author's RV32IM core to check timing.
 
 \begin{figure}[!htbp]
 \centering
@@ -567,7 +567,7 @@ The author thanks the Microprocessor, Embedded Systems, and IoT Lab (MESIL), Dep
 The simulator, RTL testbenches, PQC unit RTL, experiment scripts, raw results and figure scripts are available at \url{https://github.com/mrakibrayhan/pq-uarch} and archived on Zenodo (release v1.1.0, \url{https://doi.org/10.5281/zenodo.24887392}) \cite{pquarch2026}.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
-During the preparation of this work, the author used Claude (Anthropic, Claude Opus 5.5) in order to draft and structure the manuscript text, prepare the LaTeX tables and check the manuscript against the journal's guidelines. After using this tool, the author reviewed and rewrote the content as needed and takes full responsibility for the content of the published article.
+During the preparation of this work, the author used Claude (Anthropic, Claude Opus 5.5) in order to draft and structure the manuscript text, prepare the LaTeX tables, check the manuscript against the journal's guidelines, and help develop parts of the simulator, the experiment and figure scripts and the PQC unit RTL; all of this code was checked by the functional, micro-benchmark and RTL validation steps of Section~\ref{sec:val-method}. After using this tool, the author reviewed and rewrote the content as needed and takes full responsibility for the content of the published article.
 
 \bibliographystyle{elsarticle-num}
 \bibliography{references}
